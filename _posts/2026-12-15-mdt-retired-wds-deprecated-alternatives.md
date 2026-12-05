@@ -4,6 +4,7 @@ description: 'My MDT server still deploys Windows 11, but plain WDS installs alr
 date: '2026-12-15 13:00:00 +0100'
 categories: [Windows Server, Windows 11]
 tags: [mdt, wds, deployr, osdcloud, pxe, windows 11, windows server, youtube]
+image: {path: /assets/img/posts/6c8006bcc826.webp, alt: 'MDT Is Retired, WDS Is Next: What to Use Instead'}
 ---
 
 
@@ -14,7 +15,7 @@ So I went through my own setup to see what still works on a patched server, what
 > **The short version:** MDT was retired in January 2026. It still runs but it gets no updates, no security fixes and no work for new Windows releases. WDS stays in Windows Server 2025 and is planned for deprecation in the release after that. What already broke is installing Windows 11 straight from WDS with the `boot.wim` from the ISO: Microsoft blocks that workflow. On my WDS server, Windows 11 Setup stops on a notice that starts with `Windows Deployment Services client functionality is being partly deprecated` and points to aka.ms/WDSSupport, and the install never starts. Hands-free WDS installs with an answer file are off by default since the April 2026 updates (the registry value is `AllowHandsFreeFunctionality`). A custom boot image still works, which is why MDT keeps going. For a domain with task sequences I'd try DeployR Community first; for a few machines without a server, OSDCloud.
 {: .prompt-tip }
 
-<!-- VERIFY: video id. Add the embed here, save the thumbnail as /assets/img/posts/<id>.jpg and add the image line to the front matter -->
+{% youtube "https://youtu.be/YI4FLFmCWpU" %}
 
 ## First, the three jobs that server does
 
