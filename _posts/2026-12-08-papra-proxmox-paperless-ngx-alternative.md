@@ -2,6 +2,7 @@
 title: 'Papra on Proxmox: A Lighter Paperless-ngx Alternative'
 description: 'I installed Papra on Proxmox with one command, scanned a 12-page workbook in about three minutes and made every word searchable. What works and what is off.'
 date: '2026-12-08 13:00:00 +0100'
+image: {path: /assets/img/posts/bfa774db3040.jpg, alt: Papra on Proxmox, a lighter Paperless-ngx alternative}
 categories: [Self-hosting, Proxmox]
 tags: [papra, paperless-ngx, proxmox, lxc, ocr, document management, homelab, youtube]
 ---
@@ -16,7 +17,7 @@ So I set up a small document archive on my own Proxmox server and fed it real pa
 > **Disclosure:** CZUR sent me the Shine Ultra scanner used in this post for free. I wasn't paid for the video or this post, and nobody from CZUR saw either before they went live.
 {: .prompt-warning }
 
-<!-- VERIFY: video id. Add the embed here, save the thumbnail as /assets/img/posts/<id>.jpg and add the image line to the front matter -->
+{% youtube "https://youtu.be/bFa5--zIQkI" %}
 
 ## Why not just Paperless-ngx
 
