@@ -4,6 +4,7 @@ description: 'I tested the CZUR Shine Ultra overhead scanner on cards, books and
 date: '2026-12-08 13:00:00 +0100'
 categories: [Hardware, Reviews]
 tags: [czur, shine ultra, book scanner, ocr, document scanner, review, youtube]
+image: {path: /assets/img/posts/mrV30fpRAvw.jpg, alt: CZUR Shine Ultra overhead scanner next to an open book and a PDF icon}
 ---
 
 The CZUR Shine Ultra is an overhead scanner: a camera on an arm that photographs whatever you put under it and turns it into a PDF. CZUR sent me one, I set it up on my desk and I've used it over a few sessions on cards, books and one stack of loose A4.
@@ -16,7 +17,7 @@ My question going in was a practical one. I scan something about once a week and
 > **Disclosure:** CZUR sent me this unit for free. I wasn't paid for the video or this post, and nobody from CZUR saw either before they went live.
 {: .prompt-warning }
 
-<!-- VERIFY: video id. Add the embed here, save the thumbnail as /assets/img/posts/<id>.jpg and add the image line to the front matter -->
+{% youtube "https://youtu.be/mrV30fpRAvw" %}
 
 This is a first honest look after a few sessions, not a long-term test.
 
