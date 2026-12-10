@@ -7,16 +7,18 @@ const PORT = process.env.PORT || 80;
 const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
 const NOTIFY_TO = process.env.NOTIFY_TO || 'info@mylemans.online';
 
+// All mail goes out through Resend from the verified mail.mylemans.online
+// sending domain. Both senders can be overridden from the environment.
+
 // Internal notifications to Marc (no public display, can stay simple).
 const NOTIFY_FROM =
-  process.env.NOTIFY_FROM || 'Mylemans Online <noreply@mail.safetunnel.app>';
+  process.env.NOTIFY_FROM || 'Mylemans Online <noreply@mail.mylemans.online>';
 
 // User-facing newsletter From (the confirmation email and any future
 // transactional newsletter-related mail). Display name "Mylemans Online"
-// per the newsletter spec; the safetunnel.app sending domain is explained
-// in the email body.
+// per the newsletter spec.
 const NEWSLETTER_FROM =
-  process.env.NEWSLETTER_FROM || 'Mylemans Online <noreply@mail.safetunnel.app>';
+  process.env.NEWSLETTER_FROM || 'Mylemans Online <noreply@mail.mylemans.online>';
 
 // Reply-To for newsletter mail: a monitored Mylemans Online inbox.
 const NEWSLETTER_REPLY_TO =
@@ -393,7 +395,7 @@ app.post('/api/subscribe', rateLimit, async (req, res) => {
         'Marc',
         '',
         '***',
-        "You're getting this because someone signed up with this email at mylemans.online. If that wasn't you, just ignore it, you won't be added to anything else. Sent via our mail service safetunnel.app, on behalf of Mylemans Online. Replies go to info@mylemans.online.",
+        "You're getting this because someone signed up with this email at mylemans.online. If that wasn't you, just ignore it, you won't be added to anything else. Replies go to info@mylemans.online.",
       ].join('\n'),
       html: [
         '<div style="font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; max-width: 560px; line-height: 1.6; color: #1f2937;">',
@@ -407,7 +409,7 @@ app.post('/api/subscribe', rateLimit, async (req, res) => {
         "  <p>If anything ever lands that you didn't want, every email has a one-click unsubscribe at the bottom.</p>",
         '  <p>Talk soon,<br>Marc</p>',
         '  <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #e5e7eb;">',
-        '  <p style="font-size: 0.82rem; color: #6b7280; font-style: italic;">You\'re getting this because someone signed up with this email at <a href="https://mylemans.online" style="color:#2563eb; text-decoration:none;">mylemans.online</a>. If that wasn\'t you, just ignore it, you won\'t be added to anything else. Sent via our mail service safetunnel.app, on behalf of Mylemans Online. Replies go to <a href="mailto:info@mylemans.online" style="color:#2563eb; text-decoration:none;">info@mylemans.online</a>.</p>',
+        '  <p style="font-size: 0.82rem; color: #6b7280; font-style: italic;">You\'re getting this because someone signed up with this email at <a href="https://mylemans.online" style="color:#2563eb; text-decoration:none;">mylemans.online</a>. If that wasn\'t you, just ignore it, you won\'t be added to anything else. Replies go to <a href="mailto:info@mylemans.online" style="color:#2563eb; text-decoration:none;">info@mylemans.online</a>.</p>',
         '</div>',
       ].join('\n'),
     });
