@@ -21,6 +21,9 @@ assets/img/posts/    post images (empty until the migration step)
 blog/index.html      blog index at /blog/, paginated 10 per page
 *.html               the existing site pages, unchanged apart from front matter
 server.js            Express: static files, /api/subscribe, legacy host redirect
+privateglue-waitlist.js  /api/privateglue/waitlist: the hosted waitlist form on
+                     privateglue.app (own Resend segment, sends from mail.privateglue.app)
+tests/               node:test checks, run with `npm test`
 dockerfile           two stages: Ruby builds Jekyll, Node serves the result
 deploy/vps/          the production VPS stack (Caddy, both sites, Labs API, Postgres,
                      Watchtower), bootstrap script and backup job; see its README.

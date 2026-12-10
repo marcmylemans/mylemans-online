@@ -33,7 +33,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-fund --no-audit \
     && npm cache clean --force
 
-COPY server.js ./
+COPY server.js privateglue-waitlist.js ./
 COPY --from=jekyll /site ./public
 
 EXPOSE 80
