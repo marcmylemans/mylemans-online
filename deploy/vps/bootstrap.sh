@@ -85,6 +85,8 @@ services:
       RESEND_API_KEY: ${RESEND_API_KEY}
       RESEND_AUDIENCE_ID_NEWSLETTER: ${RESEND_AUDIENCE_ID_NEWSLETTER}
       RESEND_AUDIENCE_ID_SAFETUNNEL: ${RESEND_AUDIENCE_ID_SAFETUNNEL:-}
+      NOTIFY_FROM: ${SITE_NOTIFY_FROM:-Mylemans Online <noreply@mail.mylemans.online>}
+      NEWSLETTER_FROM: ${SITE_NEWSLETTER_FROM:-Mylemans Online <noreply@mail.mylemans.online>}
       LEGACY_BLOG_HOST: blog.mylemans.online
       CANONICAL_ORIGIN: https://mylemans.online
     healthcheck:
@@ -130,7 +132,7 @@ services:
       COOKIE_SECURE: "true"
       RESEND_API_KEY: ${RESEND_API_KEY}
       RESEND_AUDIENCE_ID: ${RESEND_AUDIENCE_ID_NEWSLETTER:-}
-      EMAIL_FROM: ${LABS_EMAIL_FROM:-noreply@mail.safetunnel.app}
+      EMAIL_FROM: ${LABS_EMAIL_FROM:-noreply@mail.mylemans.online}
       EMAIL_FROM_NAME: Mylemans Labs
       EMAIL_REPLY_TO: info@mylemans.online
     depends_on:
@@ -259,7 +261,7 @@ RESEND_AUDIENCE_ID_NEWSLETTER=
 RESEND_AUDIENCE_ID_SAFETUNNEL=
 
 # Sender for Labs sign-in mails (must be a verified Resend domain)
-LABS_EMAIL_FROM=noreply@mail.safetunnel.app
+LABS_EMAIL_FROM=noreply@mail.mylemans.online
 ENV
   # a real Postgres password straight away, so the only thing left to fill is Resend
   sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -hex 24)|" .env

@@ -135,6 +135,7 @@ exclude:
   - .dockerignore
   - deploy
   - tools
+  - tests
 
 toc:
   min_level: 2
