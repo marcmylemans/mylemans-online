@@ -28,6 +28,9 @@ One of the most remarkable aspects of these Mini PCs is their **low power consum
 
 ## Setting Up: The Software Installation
 
+> **Heads-up (December 2026):** Microsoft retired MDT in January 2026. It still runs, but it gets no more updates or security fixes, and WDS is next on the list. I wrote up what still works and what I'd move to in [MDT Is Retired, WDS Is Next: What to Use Instead](/posts/mdt-retired-wds-deprecated-alternatives/).
+{: .prompt-warning }
+
 Setting up the software was a crucial part of this journey. I followed a comprehensive guide to import the drivers into my Microsoft Deployment Toolkit (MDT) server. Here's how I did it:
 
 - **Step 1**: [Driver Import Guide Part 1](/posts/MDTPart1/)
