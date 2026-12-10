@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const { Resend } = require('resend');
+const { createWaitlist } = require('./privateglue-waitlist');
 
 const app = express();
 const PORT = process.env.PORT || 80;
@@ -300,6 +301,15 @@ app.post('/api/notify', rateLimit, async (req, res) => {
 // string from the page link). The design is only used to build the link
 // in the welcome email; it isn't logged or stored.
 const SITE_URL = process.env.CANONICAL_ORIGIN || 'https://mylemans.online';
+
+// PrivateGlue hosted waitlist (form on privateglue.app). Separate from the
+// newsletter: own sending domain and own Resend segment. See
+// privateglue-waitlist.js.
+const privateglueWaitlist = createWaitlist({
+  getResend: () => (RESEND_API_KEY ? new Resend(RESEND_API_KEY) : null),
+});
+app.options('/api/privateglue/waitlist', privateglueWaitlist.preflight);
+app.post('/api/privateglue/waitlist', privateglueWaitlist.withCors, rateLimit, privateglueWaitlist.submit);
 
 app.post('/api/subscribe', rateLimit, async (req, res) => {
   const { email, website } = req.body || {};

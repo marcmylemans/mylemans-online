@@ -122,6 +122,7 @@ sass:
 exclude:
   - node_modules
   - server.js
+  - privateglue-waitlist.js
   - package.json
   - package-lock.json
   - dockerfile
