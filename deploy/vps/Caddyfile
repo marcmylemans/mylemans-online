@@ -29,3 +29,16 @@ labs.mylemans.online {
     import common
     reverse_proxy labs-web:80
 }
+
+# privateglue.app. The waitlist form posts to /api/waitlist on its own domain;
+# that one path goes to the main site container, which runs the endpoint.
+privateglue.app {
+    import common
+    handle /api/waitlist {
+        rewrite * /api/privateglue/waitlist
+        reverse_proxy site:80
+    }
+    handle {
+        reverse_proxy privateglue-site:80
+    }
+}
