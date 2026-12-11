@@ -68,6 +68,7 @@ services:
     depends_on:
       - site
       - labs-web
+      - privateglue-site
     deploy:
       resources:
         limits: { memory: 256M }
@@ -116,6 +117,25 @@ services:
     deploy:
       resources:
         limits: { memory: 128M, cpus: "0.5" }
+    logging: *logging
+
+  # privateglue.app: static nginx site for PrivateGlue (landing page + /docs/).
+  # Its waitlist form posts to /api/waitlist, which Caddy hands to the site
+  # service above (privateglue-waitlist.js), so the form stays on its own domain.
+  privateglue-site:
+    <<: *watched
+    image: ghcr.io/marcmylemans/privateglue-site:latest
+    container_name: privateglue-site
+    restart: unless-stopped
+    expose: ["80"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits: { memory: 64M, cpus: "0.25" }
     logging: *logging
 
   # The labs-web nginx proxies /api to http://labs-api:3000 by service name,
@@ -225,6 +245,19 @@ mylemans.online, www.mylemans.online, blog.mylemans.online {
 labs.mylemans.online {
     import common
     reverse_proxy labs-web:80
+}
+
+# privateglue.app. The waitlist form posts to /api/waitlist on its own domain;
+# that one path goes to the main site container, which runs the endpoint.
+privateglue.app {
+    import common
+    handle /api/waitlist {
+        rewrite * /api/privateglue/waitlist
+        reverse_proxy site:80
+    }
+    handle {
+        reverse_proxy privateglue-site:80
+    }
 }
 CADDY
 

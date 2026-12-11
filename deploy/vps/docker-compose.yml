@@ -5,6 +5,7 @@
 #   labs-web         labs.mylemans.online static app            ghcr.io/marcmylemans/mylemans-labs-site
 #   labs-api         Labs accounts/progress API (Fastify)       ghcr.io/marcmylemans/mylemans-labs-api
 #   labs-db          Postgres for the Labs API
+#   privateglue-site privateglue.app static site            ghcr.io/marcmylemans/privateglue-site
 #   watchtower       pulls new :latest images and restarts only the opted-in containers
 #
 # Configure in .env (copy .env.example). Bring up with:  docker compose up -d
@@ -36,6 +37,7 @@ services:
     depends_on:
       - site
       - labs-web
+      - privateglue-site
     deploy:
       resources:
         limits: { memory: 256M }
@@ -84,6 +86,25 @@ services:
     deploy:
       resources:
         limits: { memory: 128M, cpus: "0.5" }
+    logging: *logging
+
+  # privateglue.app: static nginx site for PrivateGlue (landing page + /docs/).
+  # Its waitlist form posts to /api/waitlist, which Caddy hands to the site
+  # service above (privateglue-waitlist.js), so the form stays on its own domain.
+  privateglue-site:
+    <<: *watched
+    image: ghcr.io/marcmylemans/privateglue-site:latest
+    container_name: privateglue-site
+    restart: unless-stopped
+    expose: ["80"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits: { memory: 64M, cpus: "0.25" }
     logging: *logging
 
   # The labs-web nginx proxies /api to http://labs-api:3000 by service name,

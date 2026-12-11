@@ -7,7 +7,9 @@ Watchtower on the box pulls them within five minutes of a push.
 ```
 Cloudflare (proxied, cache)  →  Caddy :443
                                   ├─ mylemans.online / www / blog  →  site (Express + Jekyll output)
-                                  └─ labs.mylemans.online          →  labs-web (nginx) ─ /api → labs-api ─ labs-db
+                                  ├─ labs.mylemans.online          →  labs-web (nginx) ─ /api → labs-api ─ labs-db
+                                  └─ privateglue.app               →  privateglue-site (nginx)
+                                                                      /api/waitlist → site (waitlist endpoint)
 ```
 
 ## Why no "autoscaling"
@@ -77,9 +79,35 @@ look at a load balancer, not before.
 - The GitHub Actions workflows in both repos need no DigitalOcean step any more;
   delete the DO app once DNS has moved.
 
+## Moving privateglue.app here
+
+privateglue.app ran on DigitalOcean App Platform (app `privateglue-site`, same
+GHCR image). To move it:
+
+1. `docker compose pull && docker compose up -d` on the box (picks up the new
+   `privateglue-site` service and the Caddyfile block).
+2. Test before touching DNS. Caddy can't get a certificate yet, so check over
+   plain HTTP with the right Host header:
+   ```bash
+   curl -sI -H 'Host: privateglue.app' http://127.0.0.1/          # 308 to https: Caddy knows the host
+   docker compose exec caddy wget -qO- http://privateglue-site/ | head -5
+   ```
+3. DNS for `privateglue.app`: point the A record (and AAAA if the VPS has
+   IPv6) at the VPS. Behind Cloudflare: proxied, SSL/TLS mode **Full (strict)**,
+   like mylemans.online. Leave the `mail`, `send.mail`, `resend._domainkey.mail`
+   and other Resend records and the `eu` NS delegation alone.
+4. Wait for Caddy to fetch the certificate (`docker compose logs caddy`), then:
+   ```bash
+   curl -I https://privateglue.app/
+   curl -I https://privateglue.app/docker-compose.yml
+   curl -I https://privateglue.app/docs/
+   ```
+5. Remove the domain from the DigitalOcean app and delete the app.
+
 ## Decommission
 
 - DigitalOcean App Platform app for Labs: delete after the `labs` DNS change.
+- DigitalOcean App Platform app `privateglue-site`: delete after the `privateglue.app` DNS change.
 - Hetzner: stop the Labs stack after the database migration and a day of
   watching the new one; keep the VPS if other things run there.
 - `marcmylemans.github.io` and the GitHub Pages test site: see the cutover
