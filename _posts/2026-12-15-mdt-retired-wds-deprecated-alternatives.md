@@ -14,7 +14,7 @@ So I went through my own setup to see what still works on a patched server, what
 > **The short version:** MDT was retired in January 2026. It still runs but it gets no updates, no security fixes and no work for new Windows releases. WDS stays in Windows Server 2025 and is planned for deprecation in the release after that. What already broke is installing Windows 11 straight from WDS with the `boot.wim` from the ISO: Microsoft blocks that workflow. On my WDS server, Windows 11 Setup stops on a notice that starts with `Windows Deployment Services client functionality is being partly deprecated` and points to aka.ms/WDSSupport, and the install never starts. Hands-free WDS installs with an answer file are off by default since the April 2026 updates (the registry value is `AllowHandsFreeFunctionality`). A custom boot image still works, which is why MDT keeps going. For a domain with task sequences I'd try DeployR Community first; for a few machines without a server, OSDCloud.
 {: .prompt-tip }
 
-<!-- VERIFY: video id. Add the embed here, save the thumbnail as /assets/img/posts/<id>.jpg and add the image line to the front matter -->
+{% youtube "https://youtu.be/UrHo6s1_8wk" %}
 
 ## First, the three jobs that server does
 
@@ -142,6 +142,8 @@ If you have a handful of machines, no server and Intune or nothing at all behind
 If your MDT works today, don't panic. There's no deadline here: MDT deploys Windows 11 right now and WDS is staying in Server 2025. What nobody outside Microsoft can tell you is which Windows release will be the one that breaks it. I'd rather move while the old setup still works and I can fall back on it.
 
 Where I am myself: my MDT server still runs, on Proxmox VMs with [the VirtIO driver fix](/posts/Proxmox_Import_drivers_in_MDT/) I wrote about earlier. I have the DeployR licence and I haven't done a real deployment with it yet, so no verdict from me. That's the next post. The one thing I want to see for myself is whether the [domain join](/posts/MDTPart5/) I automated in MDT carries over.
+
+Want the short version on one page? The decision checklist from the video goes out to everyone on [the newsletter](/#newsletter).
 
 ## FAQ
 
