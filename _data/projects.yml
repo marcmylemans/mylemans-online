@@ -50,9 +50,9 @@
   tags: [Intune, PowerShell]
 
 - title: PrivateGlue
-  blurb: A small self-hosted IT documentation app for homelabs, in the spirit of IT Glue. Devices, credentials, notes, one place.
-  url: https://github.com/marcmylemans/privateglue-public
-  label: View on GitHub
+  blurb: A self-hosted IT documentation app for homelabs and small IT teams. Devices, credentials, notes, one place.
+  url: https://privateglue.app/
+  label: Visit privateglue.app
   tags: [Self-hosting, Docker]
   repo: https://github.com/marcmylemans/privateglue-public
   post: /posts/privateglue/
