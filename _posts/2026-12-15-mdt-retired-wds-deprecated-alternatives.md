@@ -4,6 +4,7 @@ description: 'My MDT server still deploys Windows 11, but plain WDS installs alr
 date: '2026-12-15 13:00:00 +0100'
 categories: [Windows Server, Windows 11]
 tags: [mdt, wds, deployr, osdcloud, pxe, windows 11, windows server, youtube]
+image: {path: /assets/img/posts/UrHo6s1_8wk.webp, alt: 'MDT Is Retired, WDS Is Next: What to Use Instead'}
 ---
 
 
