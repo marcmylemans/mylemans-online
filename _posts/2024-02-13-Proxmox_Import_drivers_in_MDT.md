@@ -7,6 +7,9 @@ tags: [proxmox, homeserversetup, techguide, virtualization, mdt, bsod, driver co
 image: {path: /assets/img/posts/xhRHTdSN9kY.jpg, alt: My Home Lab Adventure - Solving the BSOD Mystery with Proxmox and MDT}
 ---
 
+> **Heads-up (December 2026):** Microsoft retired MDT in January 2026. It still runs, but it gets no more updates or security fixes, and WDS is next on the list. I wrote up what still works and what I'd move to in [MDT Is Retired, WDS Is Next: What to Use Instead](/posts/mdt-retired-wds-deprecated-alternatives/).
+{: .prompt-warning }
+
 Hey friends!
 
 I recently embarked on a thrilling journey to build my very own home lab, diving into the world of virtual machines with Proxmox. It's been quite the ride, full of learning and, well, a few unexpected bumps along the way. One of the challenges that had me scratching my head was a series of pesky Blue Screens of Death (BSODs) during installations. Talk about a tech enthusiast's nightmare, right? [Read about my journey here.](/posts/NewHomeLab/)
