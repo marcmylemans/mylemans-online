@@ -10,11 +10,14 @@ image: {path: /assets/img/posts/covers/privateglue.jpg, alt: 'Take Control of Yo
 Welcome to the **PrivateGlue UI Walkthrough**!  
 This guide offers a concise overview of the PrivateGlue web interface, showcasing key workflows and steps to get started.
 
+> PrivateGlue has grown a lot since I wrote this walkthrough in April 2025, and the screenshots below show that first version. For the current app, the install steps and the full user guide, go to [privateglue.app](https://privateglue.app/).
+{: .prompt-info }
+
 ---
 
 ## What is PrivateGlue?
 
-**PrivateGlue** is a simple, self-hosted web app for linking devices, notes, and credentials — helping IT professionals and homelabbers stay organized and secure.
+**PrivateGlue** is a simple, self-hosted web app for linking devices, notes, and credentials, helping IT professionals and homelabbers stay organized and secure.
 
 Ideal for:
 - Freelancers and consultants juggling multiple client systems
@@ -121,28 +124,28 @@ From the user menu (top-right), access **System Information** and **Your Profile
 
 ## Getting Started
 
-Want to deploy PrivateGlue yourself? Here's how:
+Want to run PrivateGlue yourself? You need Docker with Docker Compose:
 
-1. Clone the repository:
-    ```bash
-    git clone https://github.com/marcmylemans/privateglue-public.git
-    ```
-2. Run it with Docker:
-    ```bash
-    cd privateglue-public
-    docker-compose up
-    ```
-3. Open your browser and go to:
-    ```
-    http://localhost:5000
-    ```
-4. Create your admin account and start documenting your gear!
+```bash
+mkdir privateglue && cd privateglue
+curl -fsSL https://raw.githubusercontent.com/marcmylemans/privateglue-public/main/docker-compose.yml -o docker-compose.yml
+echo "SECRET_KEY=$(openssl rand -hex 32)" > .env
+docker compose up -d
+```
 
-For a live demo, check out: [PrivateGlue Demo](https://privateglue.demo.mylemans.online/)
+Then open `http://localhost:5000` and create your admin account, or restore a backup.
+
+On Proxmox VE you can skip Docker. Run this in the shell of your Proxmox node and it creates an LXC container with PrivateGlue in it:
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/marcmylemans/privateglue-public/main/ct/privateglue.sh)"
+```
+
+Updating, backups, reverse proxy and the integrations are all in the [PrivateGlue documentation](https://privateglue.app/docs/). The [home page](https://privateglue.app/) has a 60-second tour if you want to see the current version first.
 
 ---
 
 ## Final Thoughts
 
 PrivateGlue is designed to make managing your home lab devices, notes, and credentials easy and secure.  
-If you haven't yet, try deploying it today — and feel free to leave feedback, report issues, or contribute on [GitHub](https://github.com/marcmylemans/privateglue-public)!
+If you haven't yet, try it today. Found a bug or missing something? [Open an issue on GitHub](https://github.com/marcmylemans/privateglue-public/issues/new/choose), and if it is useful to you, a star on the repo helps other homelabbers find it.
