@@ -1,4 +1,5 @@
 const express = require('express');
+const net = require('net');
 const path = require('path');
 const { Resend } = require('resend');
 const { createWaitlist } = require('./privateglue-waitlist');
@@ -39,7 +40,19 @@ let AUDIENCE_NEWSLETTER =
 let AUDIENCE_SOURCE_CLUSTER_KIT = process.env.RESEND_AUDIENCE_ID_SOURCE_CLUSTER_KIT || '';
 const SOURCE_CLUSTER_KIT_NAME = 'Source: cluster-kit';
 
-app.set('trust proxy', true);
+// One proxy in front (Caddy), which sets X-Forwarded-For to the visitor's
+// address. Trusting more hops would let a visitor pick their own.
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
+
+// No other site may frame these pages. Scripts aren't restricted: that needs a
+// tested list of everything the pages load (comments, ads, analytics, shop).
+app.use((req, res, next) => {
+  res.set('Content-Security-Policy', "frame-ancestors 'self'; base-uri 'self'; object-src 'none'");
+  res.set('X-Frame-Options', 'SAMEORIGIN');
+  next();
+});
+
 app.use(express.json());
 
 // blog.mylemans.online lives here now. Any request arriving on the old host
@@ -183,12 +196,27 @@ async function ensureAudiences() {
   }
 }
 
+// One home or server usually holds a whole IPv6 /64, so count that as one visitor.
+function rateKey(ip) {
+  const addr = String(ip || 'unknown');
+  if (!net.isIPv6(addr)) return addr;
+  const v4 = addr.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/i);
+  if (v4) return v4[1];
+  const [head, tail] = addr.split('%')[0].split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const groups = tail === undefined
+    ? left
+    : [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right];
+  return groups.slice(0, 4).map(g => parseInt(g, 16).toString(16)).join(':') + '::/64';
+}
+
 const rateLimitMap = new Map();
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX = 3;
 
 function rateLimit(req, res, next) {
-  const ip = req.ip || req.socket.remoteAddress;
+  const ip = rateKey(req.ip || req.socket.remoteAddress);
   const now = Date.now();
   const entry = rateLimitMap.get(ip);
 
@@ -440,6 +468,17 @@ app.use((req, res) => {
   res.status(404).sendFile(path.join(__dirname, 'public', '404.html'), err => {
     if (err) res.status(404).type('text').send('Not found');
   });
+});
+
+// Errors, such as a request body that isn't valid JSON. The details go to the
+// log, never to the visitor.
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  const status = err.status >= 400 && err.status < 500 ? err.status : 500;
+  if (status === 500) console.error('[server]', err);
+  const message = status === 500 ? 'Something went wrong.' : 'Bad request.';
+  if (req.path.startsWith('/api/')) return res.status(status).json({ error: message });
+  return res.status(status).type('text').send(message);
 });
 
 app.listen(PORT, '0.0.0.0', async () => {
