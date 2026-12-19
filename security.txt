@@ -1,0 +1,11 @@
+---
+layout: null
+permalink: /.well-known/security.txt
+sitemap: false
+---
+# No bug bounty program, no paid rewards. Valid reports are credited on request.
+# Useful report: affected URL, type of issue, steps to reproduce, impact.
+Contact: mailto:info@mylemans.online
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en, nl
+Canonical: https://mylemans.online/.well-known/security.txt
