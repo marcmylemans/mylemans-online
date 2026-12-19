@@ -137,6 +137,7 @@ exclude:
   - deploy
   - tools
   - tests
+  - migration-log.csv
 
 toc:
   min_level: 2
