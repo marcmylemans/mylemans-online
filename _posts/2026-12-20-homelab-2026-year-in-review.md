@@ -1,7 +1,7 @@
 ---
 title: 'My Homelab in 2026: Fails, Saves and What''s Next'
 description: 'My 2026 in the homelab: prints that went soft in a heatwave, a Proxmox cluster built without a monitor, a UniFi controller rebuilt from NetBox and 2027 plans.'
-date: '2026-12-21 19:00:00 +0100'
+date: '2026-12-20 14:00:00 +0100'
 categories: [Homelab, Community]
 tags: [homelab, proxmox, netbox, unifi, 3d printing, year in review, youtube]
 image: {path: /assets/img/posts/g2j9pqUwbxw.webp, alt: 'Homelab year in review: Marc next to a server rack'}
