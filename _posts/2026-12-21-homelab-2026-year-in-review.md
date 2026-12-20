@@ -4,6 +4,7 @@ description: 'My 2026 in the homelab: prints that went soft in a heatwave, a Pro
 date: '2026-12-21 19:00:00 +0100'
 categories: [Homelab, Community]
 tags: [homelab, proxmox, netbox, unifi, 3d printing, year in review, youtube]
+image: {path: /assets/img/posts/g2j9pqUwbxw.webp, alt: 'Homelab year in review: Marc next to a server rack'}
 ---
 
 This year I watched my 3D prints go soft in a Belgian heatwave, showed a licence key to the whole internet and uploaded five videos in one afternoon. So here's my 2026 in the homelab, told as the moments I'll remember, with a quick look at what's in the rack right now.
@@ -13,7 +14,7 @@ If you only know the channel from one tutorial, this is also the short way to ca
 > **The short version:** The lab now runs on three Lenovo Tiny PCs as one Proxmox cluster, with a separate NAS for the things I rely on. The lesson of the summer was PLA to PETG for printed rack parts. The save of the year was rebuilding a lost UniFi controller from NetBox. The most watched new video wasn't on the main channel: it was the cluster hardware video on Mylemans Online Extra, with more than 20,000 views. For 2027 I want two videos a month, starting with the Windows deployment series and a homelab documentation video.
 {: .prompt-tip }
 
-<!-- VERIFY: video id. Add the embed here, save the thumbnail as /assets/img/posts/<id>.jpg and add the image line to the front matter -->
+{% youtube "https://youtu.be/g2j9pqUwbxw" %}
 
 ## What's in the rack right now
 
