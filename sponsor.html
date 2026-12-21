@@ -39,12 +39,15 @@ layout: null
   {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": "https://mylemans.online/about.html#person",
     "name": "Marc Mylemans",
-    "url": "https://mylemans.online",
+    "url": "https://mylemans.online/about.html",
     "jobTitle": "Senior Systems Engineer & Content Creator",
     "description": "Belgian IT professional with 15+ years in networking, virtualization, and infrastructure. Creator of Mylemans Online.",
     "sameAs": [
       "https://www.youtube.com/@mylemansonline",
+      "https://www.youtube.com/@mylemansonlineextra",
+      "https://bsky.app/profile/mylemansonline.bsky.social",
       "https://www.linkedin.com/in/marc-mylemans-887567b9/",
       "https://github.com/marcmylemans",
       "https://mylemans.online/blog/"
@@ -57,17 +60,19 @@ layout: null
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://mylemans.online/#organization",
     "name": "Mylemans Online",
+    "alternateName": ["Mylemans", "mylemans.online"],
     "url": "https://mylemans.online",
     "logo": "https://mylemans.online/assets/img/logo-light.png",
-    "founder": {
-      "@type": "Person",
-      "name": "Marc Mylemans"
-    },
+    "founder": { "@id": "https://mylemans.online/about.html#person" },
     "description": "Independent tech creator brand focused on homelabs, Proxmox, networking, and IT infrastructure content.",
     "sameAs": [
       "https://www.youtube.com/@mylemansonline",
-      "https://mylemans.online/blog/"
+      "https://www.youtube.com/@mylemansonlineextra",
+      "https://bsky.app/profile/mylemansonline.bsky.social",
+      "https://www.linkedin.com/company/mylemans-online",
+      "https://github.com/marcmylemans"
     ]
   }
   </script>
