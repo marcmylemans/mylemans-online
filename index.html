@@ -38,15 +38,19 @@ layout: null
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://mylemans.online/#organization",
     "name": "Mylemans Online",
+    "alternateName": ["Mylemans", "mylemans.online"],
     "url": "https://mylemans.online",
+    "founder": { "@id": "https://mylemans.online/about.html#person" },
     "logo": "https://mylemans.online/assets/img/logo-light.png",
     "description": "15+ years of systems engineering, documented in public. Free hands-on learning at Mylemans Labs, plus blog, YouTube, and tools for homelabs and IT infrastructure.",
     "sameAs": [
       "https://www.youtube.com/@mylemansonline",
+      "https://www.youtube.com/@mylemansonlineextra",
       "https://github.com/marcmylemans",
       "https://bsky.app/profile/mylemansonline.bsky.social",
-      "https://www.linkedin.com/in/marcmylemans"
+      "https://www.linkedin.com/company/mylemans-online"
     ],
     "contactPoint": {
       "@type": "ContactPoint",
@@ -61,8 +65,11 @@ layout: null
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://mylemans.online/#website",
     "name": "Mylemans Online",
+    "alternateName": ["Mylemans", "mylemans.online"],
     "url": "https://mylemans.online",
+    "publisher": { "@id": "https://mylemans.online/#organization" },
     "potentialAction": {
       "@type": "SearchAction",
       "target": "https://mylemans.online/blog/?q={search_term_string}",
