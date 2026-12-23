@@ -199,4 +199,4 @@ If any of this sounds familiar in your own environment, do me a favour. Open DNS
 
 ---
 
-*Found this case study useful? I am planning a short companion video on my [Mylemans Online YouTube channel](https://www.youtube.com/@mylemans) covering the diagnostic and verification scripts in detail. Drop your questions in the comments and I will answer them in the next post.*
+*Found this case study useful? There is more like it on my [Mylemans Online YouTube channel](https://www.youtube.com/@mylemansonline). Drop your questions in the comments and I will answer them in the next post.*
