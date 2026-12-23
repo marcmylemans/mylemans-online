@@ -7,39 +7,46 @@ tags: [sharepoint, teams, onedrive, azure, sync, tutorial]
 image: {path: /assets/img/posts/covers/autosyncteamssite.jpg, alt: Configure team site libraries to sync automatically}
 ---
 
-This setting lets you specify SharePoint team site libraries to sync automatically the next time users sign in to the OneDrive sync app (OneDrive.exe), within an eight-hour window, to help distribute network load. To use this setting, the computer must be running Windows 10 Fall Creators Update (version 1709) or later, and you must enable OneDrive Files On-Demand. This feature is not enabled for on-premises SharePoint sites.
+You can make a SharePoint library show up in File Explorer without asking every user to click **Sync**. One OneDrive policy does it. The part that trips people up is the library ID, because SharePoint gives it to you in an encoded form.
 
-If you enable this setting, the OneDrive sync app automatically syncs the contents of the libraries you specified as online-only files the next time the user signs in. The user isn't able to stop syncing the libraries.
+> **The short version:** copy the library ID from SharePoint, decode it with `[uri]::UnescapeDataString()`, then add it to the OneDrive policy **Configure team site libraries to sync automatically**. It isn't instant: the library can take up to eight hours to appear after the user signs in.
+{: .prompt-tip }
 
-If you disable this setting, team site libraries that you've specified aren't automatically synced for new users. Existing users can choose to stop syncing the libraries, but the libraries won't stop syncing automatically.
+## Before you start
 
-To configure the setting, in the Options box, select Show, and then enter a friendly name to identify the library in the Value Name field, and the entire library ID (tenantId=xxx&siteId=xxx&webId=xxx&listId=xxx&webUrl=httpsxxx&version=1) in the Value field.
+- **Files On-Demand** must be on. The files show up as online-only, so nothing is downloaded until someone opens it.
+- It only works for SharePoint Online, on Windows 10 version 1709 or later.
+- Skip big libraries. Microsoft advises against this for libraries with more than 5,000 files or folders. They also say not to push the same library to more than 1,000 devices.
+- Users can't stop the sync themselves while the policy is on.
 
-To find the library ID, sign in as a global or SharePoint admin in Microsoft 365, browse to the library, and select Sync. In the Starting sync dialog, select the Copy library ID link.
+## 1. Copy the library ID
 
-The special characters in this copied string are in Unicode and must be converted to ASCII according to the following table.
+Open the library in the browser as a SharePoint admin and click **Sync**. In the window that appears, choose **Copy library ID**.
 
-Find	Replace
-%2D	-
-%7B	{
-%7D	}
-%3A	:
-%2F	/
-%2E	.
-Alternatively, you can run the following command in PowerShell, replacing "Copied String" with the library ID:
+## 2. Decode it
 
-```powershell
-[uri]::UnescapeDataString("Copied String")
-```
-Or if you want to place it directly into you clipboard
+What you copied is full of codes such as `%2D` and `%7B`. This turns them back into normal characters and puts the result on your clipboard:
 
 ```powershell
 [uri]::UnescapeDataString("Copied String") | clip.exe
 ```
 
-Enabling this policy sets the following registry key, using the entire URL from the library you copied:
+The result starts with `tenantId=` and ends with `version=1`.
+
+## 3. Add it to the policy
+
+In Group Policy it's under **Administrative Templates > OneDrive > Configure team site libraries to sync automatically**. Intune has the same setting. Give the library a name you'll recognise and paste the decoded ID as the value.
+
+## Check that it arrived
+
+On a test machine, look for the library in this registry key:
 
 ```
 [HKCU\Software\Policies\Microsoft\OneDrive\TenantAutoMount]"LibraryName"="LibraryID"
 ```
 
+If the key is there and the library isn't, give it time first. Remember the eight hours.
+
+If you switch the policy off later, people who already have the library keep it until they stop syncing it themselves.
+
+The limits and the behaviour come from [Microsoft's OneDrive policy documentation](https://learn.microsoft.com/sharepoint/use-group-policy#configure-team-site-libraries-to-sync-automatically).
