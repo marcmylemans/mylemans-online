@@ -27,7 +27,7 @@ Here are the essential PowerShell commands and registry settings for setting up 
 1) Download the NPS Extension: [Download NPS Extension](https://www.microsoft.com/en-us/download/details.aspx?id=54688)
 
 2) Run these PowerShell commands:
-   
+
     ```powershell
     cd 'c:\Program Files\Microsoft\AzureMfa\Config'
     .\AzureMfaNpsExtnConfigSetup.ps1
@@ -35,22 +35,22 @@ Here are the essential PowerShell commands and registry settings for setting up 
 
 3) Register every user for MFA before you switch this on.
 
-> You'll find guides, including the first version of this post, that tell you to set `REQUIRE_USER_MATCH` to `FALSE`. That lets anyone who isn't registered for MFA in with only a password. Use it for a short rollout at most, then remove the key again:
->
-> ```cmd
-> reg delete HKLM\Software\Microsoft\AzureMFA /v REQUIRE_USER_MATCH /f
-> ```
->
-> Restart the NPS service afterwards.
-{: .prompt-warning }
-
 4) To override Number Matching, add this registry key:
-   
+
     ```cmd
     reg add HKLM\Software\Microsoft\AzureMFA /v OVERRIDE_NUMBER_MATCHING_WITH_OTP /t REG_SZ /d FALSE
     ```
+
     Then, reboot the server for the changes to take effect.
-     
+
+> **Don't leave `REQUIRE_USER_MATCH` on `FALSE`.** The first version of this post told you to set it. It lets anyone who isn't registered for MFA in with only a password. Use it for a short rollout at most.
+{: .prompt-warning }
+
+If you followed the old version, remove the key again and restart the NPS service:
+
+```cmd
+reg delete HKLM\Software\Microsoft\AzureMFA /v REQUIRE_USER_MATCH /f
+```
 
 The full setup, including the RADIUS and policy steps, is in [MFA for Remote Desktop Gateway with Entra ID](/posts/MFA_RD_Gateway_EntraID/).
 
