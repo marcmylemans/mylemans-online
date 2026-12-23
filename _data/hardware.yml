@@ -65,8 +65,12 @@
   intro: Where the videos get made.
   items:
     - name: Ryzen 7 5800X, 64 GB, RTX 5060 Ti 16 GB
-      role: Edit workstation
-      note: DaVinci Resolve, Elgato capture card for the lab machines.
+      role: Main workstation
+      note: Self-built on AM4. My daily machine, with an Elgato capture card for the lab machines.
+      url: ""
+    - name: HP ProDesk 600 G4 SFF, i5-8500, 32 GB
+      role: Edit PC
+      note: Runs DaVinci Resolve on the onboard Intel graphics, no separate GPU.
       url: ""
     - name: Creality K1 Max
       role: 3D printer

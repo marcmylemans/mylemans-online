@@ -62,6 +62,30 @@ RESEND_API_KEY=... node server.js          # http://localhost:80
 
 Or `docker compose up --build`.
 
+## Pull request checks
+
+`.github/workflows/pr-checks.yml` runs on every pull request (and by hand from the Actions tab). It only
+reads the repo: nothing is deployed, no issues are opened and no mail is sent.
+
+| Check | What it does | Blocks |
+| --- | --- | --- |
+| Code tests | `npm test` and the cluster planner rule cases | yes |
+| Site build and links | Builds the site, then checks every internal link, image and #anchor | yes |
+| Page layout | Opens the key pages and the newest post in Chromium, phone and desktop, light and dark: cookie banner, sideways scrolling, header, anchor jumps, script errors, serious accessibility problems | yes |
+| Post placeholders | Lists `VERIFY`, `SCREENSHOT`, `CONFIRM` and `TODO` leftovers | no, warning only |
+
+The site checks live in `tools/site-checks/` with their own `package.json`, so they never end up in the
+Docker image. To run them locally:
+
+```bash
+npm ci
+bundle exec jekyll build --destination public
+npm ci --prefix tools/site-checks
+npx --prefix tools/site-checks playwright install chromium
+npm run links --prefix tools/site-checks
+npm run ui --prefix tools/site-checks
+```
+
 ## What changed versus the two old repos
 
 - Header and footer are Jekyll includes, rendered at build time. The old
