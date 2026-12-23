@@ -8,7 +8,7 @@ image: {path: /assets/img/posts/covers/gettingstartedwithhetzner.jpg, alt: 'Hetz
 ---
 
 ## 1. Open Hetzner Cloud
-Navigate to [https://hetzner.cloud/?ref=AVos7cZTU8pW](https://hetzner.cloud/?ref=AVos7cZTU8pW) and click **REGISTER NOW**.  
+Go to [Hetzner Cloud](https://www.hetzner.com/cloud) and click **REGISTER NOW**.  
 
 ![Click "REGISTER NOW"](/assets/img/steps-hetzner___30_07_25_10_24/step-1.webp)
 
