@@ -28,20 +28,20 @@ Here are the essential PowerShell commands and registry settings for setting up 
 
 2) Run these PowerShell commands:
 
-    ```powershell
-    cd 'c:\Program Files\Microsoft\AzureMfa\Config'
-    .\AzureMfaNpsExtnConfigSetup.ps1
-    ```
+```powershell
+cd 'c:\Program Files\Microsoft\AzureMfa\Config'
+.\AzureMfaNpsExtnConfigSetup.ps1
+```
 
 3) Register every user for MFA before you switch this on.
 
 4) To override Number Matching, add this registry key:
 
-    ```cmd
-    reg add HKLM\Software\Microsoft\AzureMFA /v OVERRIDE_NUMBER_MATCHING_WITH_OTP /t REG_SZ /d FALSE
-    ```
+```cmd
+reg add HKLM\Software\Microsoft\AzureMFA /v OVERRIDE_NUMBER_MATCHING_WITH_OTP /t REG_SZ /d FALSE
+```
 
-    Then, reboot the server for the changes to take effect.
+Then, reboot the server for the changes to take effect.
 
 > **Don't leave `REQUIRE_USER_MATCH` on `FALSE`.** The first version of this post told you to set it. It lets anyone who isn't registered for MFA in with only a password. Use it for a short rollout at most.
 {: .prompt-warning }
