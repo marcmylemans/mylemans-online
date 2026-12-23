@@ -350,6 +350,14 @@
         }).catch(() => {});
       });
     });
+
+    // A code block that scrolls sideways has to be reachable by keyboard.
+    const scrollable = () => document.querySelectorAll(".post-content pre").forEach((pre) => {
+      if (pre.scrollWidth > pre.clientWidth) pre.tabIndex = 0;
+      else pre.removeAttribute("tabindex");
+    });
+    scrollable();
+    window.addEventListener("resize", scrollable);
   }
 
   function initSite() {

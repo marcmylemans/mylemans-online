@@ -14,6 +14,11 @@ body {
   padding: 0;
 }
 
+/* Anchor jumps stop below the sticky header (71px) instead of behind it. */
+html {
+  scroll-padding-top: 5.5rem;
+}
+
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
@@ -156,7 +161,9 @@ html[data-theme="light"] .site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.85rem 0;
+  /* Block padding only: the side padding comes from .container, so the logo
+     lines up with the page content. */
+  padding-block: 0.85rem;
   gap: 1.5rem;
 }
 
@@ -214,6 +221,14 @@ html[data-theme="light"] .site-header {
 .nav-list a:hover {
   text-decoration: underline;
   text-underline-offset: 0.3em;
+}
+
+/* Just above the hamburger breakpoint the full menu is tight: keep it on one line. */
+@media (min-width: 901px) and (max-width: 959px) {
+  .header-inner { gap: 1rem; }
+  .nav { gap: 0.7rem; }
+  .nav-list { gap: 0.8rem; }
+  .nav-list a, .brand-text { white-space: nowrap; }
 }
 
 /* Mobile nav toggle / close: hidden by default (desktop) */
@@ -846,10 +861,6 @@ html[data-theme="dark"] .filter-btn.active {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero-panel {
-    order: -1;
-  }
-
   .grid-3 {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1166,7 +1177,7 @@ html[data-theme="dark"] .filter-btn.active {
 }
 
 .cookie-banner a {
-  color: var(--color-accent);
+  color: #93c5fd; /* the banner is dark in both themes */
   text-decoration: underline;
 }
 
@@ -1175,6 +1186,33 @@ html[data-theme="dark"] .filter-btn.active {
   display: flex;
   gap: 0.5rem;
   align-items: center;
+}
+
+/* Declining has to be as easy to see as accepting, in both themes. */
+.cookie-actions .btn {
+  min-height: 44px;
+}
+
+.cookie-actions .btn-ghost {
+  color: #f9fafb;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.cookie-actions .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 600px) {
+  .cookie-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+    padding: 1rem;
+  }
+
+  .cookie-actions .btn {
+    flex: 1 1 0;
+  }
 }
 
 

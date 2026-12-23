@@ -565,7 +565,7 @@ html[data-theme="dark"] .cp-section { --cp-problem: #fca5a5; --cp-problem-bg: rg
 .cp-ok-list summary { cursor: pointer; font-size: 0.9rem; color: var(--color-text-muted); padding: 0.4rem 0; }
 .cp-ok-list ol { margin-top: 0.6rem; }
 
-.cp-gate { margin-top: 3rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem; padding: 1.75rem; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-surface); box-shadow: var(--shadow-soft); scroll-margin-top: 5rem; }
+.cp-gate { margin-top: 3rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem; padding: 1.75rem; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-surface); box-shadow: var(--shadow-soft); }
 .cp-gate-copy p { line-height: 1.6; }
 .cp-gate-box { display: flex; flex-direction: column; gap: 0.75rem; }
 .cp-signup { display: flex; flex-direction: column; gap: 0.6rem; }
@@ -682,6 +682,9 @@ a { color: var(--color-accent); }
 }
 html[data-theme="dark"] .newsletter-error { color: #fca5a5; }
 .newsletter-success svg, .safetunnel-success svg { flex: none; }
+
+/* Lists of links: enough height to tap each one. */
+.link-list li { padding: 0.25rem 0; }
 
 /* Theme toggle icons (inline SVG instead of emoji). */
 .theme-toggle svg { width: 18px; height: 18px; }
