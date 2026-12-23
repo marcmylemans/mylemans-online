@@ -1,4 +1,5 @@
 ---
+published: false
 title: Server 2022 - Remote Desktop Services - Part 6 Remote App
 description: 'Part 6 of the Server 2022 RDS series: add a second Session Host and configure it as a RemoteApp server so users run applications without a local install.'
 date: '2023-01-23 08:00:00'

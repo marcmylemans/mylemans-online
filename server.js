@@ -86,6 +86,11 @@ const LEGACY_PATHS = [
   [/^\/posts\/RemoteDesktopPart2\/?$/i, '/posts/Remote-Desktop-Services-Part1/'],
   [/^\/posts\/RemoteDesktopPart3\/?$/i, '/posts/Remote-Desktop-Services-Part1/'],
   [/^\/posts\/RemoteDesktopPart4\/?$/i, '/posts/Remote-Desktop-Services-Part2/'],
+  // Covered by a newer post (Dec 2026).
+  [/^\/posts\/Server2022-Installing-Hyper-V-Role\/?$/i, '/posts/Hyper-V-Chapter1/'],
+  [/^\/posts\/Remote_DesktopPart6\/?$/i, '/posts/Remote-Desktop-Services-Part2/'],
+  [/^\/posts\/RemoteDesktopPart7\/?$/i, '/posts/MFA_RD_Gateway_EntraID/'],
+  [/^\/posts\/Installing_Proxmox\/?$/i, '/posts/build-your-first-home-server-proxmox/'],
   [/^\/archives\/?$/i, '/blog/'],
   [/^\/tags\/?$/i, '/blog/#tags'],
   [/^\/categories\/?$/i, '/blog/#categories'],

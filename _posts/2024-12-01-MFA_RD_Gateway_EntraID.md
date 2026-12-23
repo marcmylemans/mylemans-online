@@ -316,6 +316,13 @@ If you run into issues:
 - **Verify MFA Registration:** Ensure users are correctly set up in [https://aka.ms/mfasetup](https://aka.ms/mfasetup).  
 - **Network Connectivity:** Confirm RD Gateway can reach your NPS server over the required ports.
 
+> **Did you follow my 2023 version of this guide?** It told you to set `REQUIRE_USER_MATCH` to `FALSE`. That lets anyone who isn't registered for MFA in with only a password. Remove the value again and restart the NPS service.
+{: .prompt-warning }
+
+```cmd
+reg delete HKLM\Software\Microsoft\AzureMFA /v REQUIRE_USER_MATCH /f
+```
+
 ---
 
 ## Conclusion  

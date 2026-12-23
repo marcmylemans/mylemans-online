@@ -53,7 +53,7 @@ Two steps in and nothing has exploded. Good. That's the hardest part behind you.
 ## Step 2: Install Proxmox and first boot
 
 1. Plug the USB stick into the machine that will become your server, and boot from it. The boot menu key is usually `F11`, `F12`, `DEL`, or `ESC` depending on the machine.
-2. Choose **Install Proxmox VE** and walk through the installer: accept the licence, pick the **target disk** (this erases that disk, so choose the right one), set your country and timezone, and set a **root password** and an email address.
+2. Choose **Install Proxmox VE** and walk through the installer: accept the licence, pick the **target disk** (this erases that disk, so choose the right one), set your country and timezone, and set a **root password** and an email address. If the installer hangs while it detects your country, unplug the network cable and plug it back in.
 3. On the network screen, **write down the IP address** it shows you. That IP is how you'll reach the server from now on.
 4. Finish the install, remove the USB stick, and let it reboot.
 

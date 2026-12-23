@@ -45,7 +45,7 @@ An essential part of my lab is the software infrastructure. I have installed **S
 
 ### Installing Hyper-V
 
-I followed a detailed guide to install the Hyper-V role on Server 2019. The process is thoroughly documented here: [Installing Hyper-V Role on Server 2019](/posts/Server2022-Installing-Hyper-V-Role/). This guide made the installation process straightforward and hassle-free.
+I installed the Hyper-V role on Server 2019. The steps are in [chapter 1 of my Hyper-V guide](/posts/Hyper-V-Chapter1/).
 
 ### Creating a VM Template
 

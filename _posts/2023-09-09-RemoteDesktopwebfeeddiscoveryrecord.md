@@ -35,7 +35,5 @@ Be sure to check out the previous video where we configured Remote Desktop Servi
 
 [Server 2022 - Remote Desktop Services - Part 5]({% link _posts/2023-01-05-RemoteDesktopPart5.md %})
 
-[Server 2022 - Remote Desktop Services - Part 6]({% link _posts/2023-01-23-Remote_DesktopPart6.md %})
-
-[Server 2022 - Remote Desktop Services - Part 7]({% link _posts/2023-09-07-RemoteDesktopPart7.md %})
+[MFA for Remote Desktop Gateway with Entra ID]({% link _posts/2024-12-01-MFA_RD_Gateway_EntraID.md %})
 
