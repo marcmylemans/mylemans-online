@@ -119,6 +119,11 @@ const LEGACY_PATHS = [
   [/^\/posts\/AD_InplaceUpgrade\/?$/i, '/posts/Upgrading_A_Server_2012_R2_Domain_Controller_To_Server_2019/'],
   // Offline since Dec 2026 until the scripts are tested. 302, so the URLs can come back.
   [/^\/posts\/UnifiAPI_Create(NewSite|Vlan|PPSK)\/?$/i, '/posts/rebuild-lost-unifi-controller-netbox/', 302],
+  // Retired (Dec 2026): too thin or out of date.
+  [/^\/posts\/AzureCompanyBranding\/?$/i, '/categories/entra-id-intune/'],
+  [/^\/posts\/Server_2022__CodeTwo__Active_Directory_Photos\/?$/i, '/categories/active-directory/'],
+  [/^\/posts\/CrowdStrike\/?$/i, '/categories/security/'],
+  [/^\/posts\/WindowsSecurityConfigurationFrameworkExplained\/?$/i, '/posts/GroupPolicyBestPracticesServer2022/'],
 ];
 app.use((req, res, next) => {
   const p = req.path;

@@ -1,4 +1,5 @@
 ---
+published: false
 title: Windows Security Configuration Framework Explained
 description: Microsoft’s official way to harden Windows using supported security baselines and tools.
 date: '2026-01-21'
