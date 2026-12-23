@@ -25,7 +25,7 @@ Adding new storage volumes to a virtual appliance in Hyper-V involves several st
 
 To streamline this process, I wrote a PowerShell script that automates the creation and attachment of these volumes.
 
-The script ensures that each new volume is created as a fixed-size VHDX file and is attached to the SCSI controller of the StoreOnce VSA. Below, I've included a space where you can insert the script.
+The script ensures that each new volume is created as a fixed-size VHDX file and is attached to the SCSI controller of the StoreOnce VSA. This is the script:
 
 ```powershell
 # Define variables

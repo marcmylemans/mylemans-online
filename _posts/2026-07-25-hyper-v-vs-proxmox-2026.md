@@ -20,11 +20,9 @@ Both platforms have changed significantly. Proxmox VE 9.2 ships with a dynamic l
 
 Microsoft discontinued the free standalone Hyper-V Server after the 2019 release. There is no free version for Windows Server 2025. If you want Hyper-V today, you pay for a full Windows Server license to run the role.
 
-The two editions matter here. Windows Server Standard limits you to two virtual machines per licensed host. Windows Server Datacenter removes that cap entirely. For any environment running more than a handful of VMs, you hit that Standard ceiling fast, and Datacenter pricing is substantial.
+The two editions matter here. Windows Server Standard covers two Windows Server VMs once every core in the host is licensed. You can license the same host again for two more. Linux VMs don't count towards that number. Datacenter covers unlimited Windows Server VMs on the host, at a much higher price.
 
-Proxmox VE is free to download and run. Enterprise support subscriptions are optional and start around 110 EUR per socket per year. For a four-node cluster, that cost sits well below what Windows Server Datacenter licensing demands. If you inherited a Hyper-V environment and have never modeled this comparison, now is the time.
-
-[link: Windows Server administration labs on labs.mylemans.online]
+Proxmox VE is free to download and run. Enterprise support subscriptions are optional and start around 110 EUR per socket per year. One thing the comparison usually leaves out: Windows Server VMs need the same Windows Server licences on a Proxmox host as on a Hyper-V host. If most of your VMs run Windows Server, moving to Proxmox doesn't remove that cost. The saving is real when most of your VMs are Linux.
 
 ---
 
@@ -51,8 +49,6 @@ For a sysadmin working from Linux, macOS, or a locked-down jump server, Proxmox 
 ### Backup and Recovery
 
 Proxmox Backup Server integrates natively with Proxmox VE and delivers incremental-forever backups, deduplication, and encryption without third-party tooling. Hyper-V relies on Windows Server Backup for basic scenarios, or third-party tools for anything enterprise-grade. Veeam added native Proxmox VE support in 2024, so both platforms now land in the same backup ecosystem for shops already running Veeam.
-
-[link: backup and recovery learning path on labs.mylemans.online]
 
 ---
 
