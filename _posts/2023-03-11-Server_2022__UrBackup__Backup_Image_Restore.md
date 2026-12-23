@@ -1,4 +1,5 @@
 ---
+published: false
 title: UrBackup - Backup Image Restore
 description: Video showing how to restore a full image backup from UrBackup onto a machine, completing the UrBackup server and client series.
 date: '2023-03-11 08:00:00'

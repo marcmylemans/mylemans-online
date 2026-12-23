@@ -1,6 +1,6 @@
 ---
-title: URL QR Code Generator
-description: Python script that generates QR codes from a single URL or a CSV of URLs and saves them as timestamped images. Source and a compiled executable on GitHub.
+title: 'QR Code Generator in Python for URLs and Wi-Fi'
+description: 'Two small Python scripts that make QR codes: one for a single URL or a CSV full of them, one for your Wi-Fi name and password. Source and executables on GitHub.'
 date: '2023-12-04 08:00:00'
 categories: [Scripts]
 tags: [python, scripts]
@@ -9,7 +9,7 @@ image: {path: /assets/img/posts/covers/python-urlqrcodegenerator.jpg, alt: URL Q
 
 # QR Code Generator Script
 
-This script allows you to generate QR codes from either a single URL or a CSV file containing multiple URLs.
+This script allows you to generate QR codes from either a single URL or a CSV file containing multiple URLs. There's a second script for [Wi-Fi QR codes](#wi-fi-qr-codes) further down.
 
 [Source:](https://github.com/marcmylemans/URL-QR-Code-Generator)
 
@@ -57,3 +57,15 @@ An executable version of the script is available in the 'dist' folder. You can r
 # License
 
 This script is licensed under the MIT License - see the LICENSE.md file for details.
+
+# Wi-Fi QR Codes
+
+The second script makes a QR code that connects a phone to your Wi-Fi when you scan it. It needs Python and the `qrcode` library.
+
+[Source on GitHub](https://github.com/marcmylemans/Wifi-QR-Code-Generator)
+
+```bash
+python generate_wifi_qrcode.py
+```
+
+It asks for the network name (SSID), the password and where to save the PNG file. Press Enter at the password if the network doesn't have one. If you don't want to install Python, there's an executable in the `dist` folder.

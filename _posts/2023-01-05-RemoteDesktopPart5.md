@@ -50,6 +50,15 @@ Import-RDWebClientBrokerCert <.cer file path>
 Publish-RDWebClientPackage -Type Production -Latest
 ```
 
+### Copying files through the web client
+
+The web client gives your session a Remote Desktop Virtual Drive. Make sure **File Transfer** is enabled when you connect.
+
+- **Upload:** click the upload icon and pick the file.
+- **Download:** copy the file to the virtual drive. Use Copy, not Move. Then click once more in the Explorer window to finish the transfer.
+
+{% youtube "https://youtu.be/9c4l5CIV6Qw" %}
+
 ### Why a Web Client?
 
 - **Universal Access**: Users can connect to your RDS environment from almost any device, increasing mobility and flexibility.

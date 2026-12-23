@@ -1,4 +1,5 @@
 ---
+published: false
 title: 'Convert a Windows ISO to VHDX for Hyper-V (Automated)'
 description: 'Turn a Windows Server ISO into a ready VHDX template with Convert-WindowsImage, inject unattend.xml and enable NetFx3, all from one PowerShell script.'
 date: '2024-05-09 08:00:00'
