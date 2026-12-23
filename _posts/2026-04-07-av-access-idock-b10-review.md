@@ -13,7 +13,7 @@ That was exactly my problem.
 
 I needed a setup that let me switch easily between my desktop and laptop without giving up the things that mattered most to me: high refresh rate on my ultrawide, support for a second portrait monitor, proper USB performance for my peripherals, and clean charging over USB-C.
 
-After trying a few workarounds, the **AV Access iDock B10** turned out to be the solution that brought everything together.
+After trying a few workarounds, the **AV Access iDock B10** turned out to be the solution that brought everything together. I bought it with my own money. AV Access didn't send it or pay for this review.
 
 ## **My desk setup before the iDock B10**
 

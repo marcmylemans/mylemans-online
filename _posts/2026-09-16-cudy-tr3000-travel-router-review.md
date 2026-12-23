@@ -36,7 +36,7 @@ Wi-Fi name and password, a summary, apply. On the dashboard the firmware said 2.
 
 Under VPN there are eleven options: OpenVPN, WireGuard and ZeroTier, each as client or server, plus IPsec for site-to-site, and PPTP and L2TP. I'd skip PPTP; it's old and not considered secure anymore.
 
-I went with the OpenVPN client, because that's what my VPN service uses, and this is where I got stuck. The router wants an OpenVPN config file and nothing on the page tells you where that file comes from. It comes from your own VPN provider. Mine is CloudConnexa, OpenVPN's cloud service, which I already use for the lab (full setup in [CloudConnexa + Intune: Zero-Trust Remote Access](/posts/cloudconnexa-intune-zero-trust-remote-access/)).
+I went with the OpenVPN client, because that's what my VPN service uses, and this is where I got stuck. The router wants an OpenVPN config file and nothing on the page tells you where that file comes from. It comes from your own VPN provider. Mine is CloudConnexa, OpenVPN's cloud service, which I already use for the lab (full setup in [CloudConnexa + Intune: Zero-Trust Remote Access](/posts/cloudconnexa-intune-zero-trust-remote-access/)). OpenVPN paid me for that post and its video, so keep that in mind when I mention them.
 
 In CloudConnexa I added a new connector called TR3000. One honest note: my plan allows two connectors and this put me at two of two, so check your own plan before you count on it. It then asks what kind of router you have, and this is why I pointed at the address bar earlier: I just pick OpenWrt, because that's what the router runs. Download the profile, upload it on the router's VPN page, apply.
 
