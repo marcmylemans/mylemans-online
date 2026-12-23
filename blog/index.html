@@ -97,10 +97,15 @@ description: Tutorials and war stories on homelabs, Proxmox, Hyper-V, Windows Se
       </div>
       {%- endif %}
 
-      <div class="sidebar-card sidebar-card-dark">
+      <div class="sidebar-card sidebar-card-dark" id="newsletter">
         <p class="eyebrow">Newsletter</p>
         <p>New posts and videos in your inbox. No spam, no filler.</p>
-        <a class="btn btn-primary" href="{{ '/#newsletter' | relative_url }}">Subscribe</a>
+        <form class="newsletter-form-inline" id="newsletter-form">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input id="newsletter-email" type="email" name="email" autocomplete="email" placeholder="you@yourdomain.com" required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="sidebar-note">One-click unsubscribe in every email. See the <a href="{{ '/privacy.html' | relative_url }}">privacy policy</a>.</p>
       </div>
 
       <div class="sidebar-links">

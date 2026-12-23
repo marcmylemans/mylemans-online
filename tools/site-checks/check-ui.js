@@ -95,6 +95,35 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
       if (!ok) fail(`${p} (phone)`, 'the info card sits above the page title');
     }
 
+    // Buttons big enough for a thumb.
+    for (const p of pages) {
+      await page.goto(base + p);
+      const small = await page.evaluate(() => [...document.querySelectorAll('.btn')]
+        .filter((b) => b.offsetParent && b.offsetHeight < 44).map((b) => `"${(b.innerText || b.ariaLabel || '').trim().split('\n')[0]}" ${b.offsetHeight}px`));
+      if (small.length) fail(`${p} (phone)`, `buttons under 44px high: ${small.join(', ')}`);
+    }
+
+    // Newsletter form, with a fake answer so nothing is sent.
+    for (const p of ['/', '/blog/', newest]) {
+      let sent = 0;
+      let status = 500;
+      await page.route('**/api/subscribe', (r) => { sent++; return r.fulfill({ status, json: status === 200 ? { ok: true } : { error: 'Test error.' } }); });
+      await page.goto(base + p);
+      await page.fill('#newsletter-email', 'test@example.com');
+      await page.click('#newsletter-form button');
+      const err = await page.waitForSelector('.newsletter-error', { timeout: 3000 }).catch(() => null);
+      if (!err) fail(p, 'newsletter form shows no error when signup fails');
+      status = 200;
+      await page.click('#newsletter-form button');
+      const ok = await page.waitForSelector('.newsletter-success', { timeout: 3000 }).catch(() => null);
+      if (!ok || sent !== 2) fail(p, 'newsletter form does not confirm the signup');
+      else {
+        await page.evaluate(axe);
+        for (const v of await serious(page, '.newsletter-success')) fail(`${p} (after signup)`, v);
+      }
+      await page.unroute('**/api/subscribe');
+    }
+
     for (const width of [360, 390, 768, 901, 930, 960, 1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(base + '/');
