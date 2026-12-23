@@ -6,7 +6,7 @@ categories: [Active Directory]
 tags: []
 image: {path: /assets/img/posts/OFoh5dmeVRM.jpg, alt: 'Group Policy, Templates, Preferences, Loopback Policy, and Best Practices'}
 series: Active Directory from Scratch
-series_order: 4
+series_order: 3
 ---
 
 Now that you've got the basics of creating and managing Group Policies and importing ADMX files down, it’s time to dig a bit deeper. Let’s talk about the different types of policies you can apply, how to structure them efficiently, and some best practices to keep your environment scalable and easy to manage.

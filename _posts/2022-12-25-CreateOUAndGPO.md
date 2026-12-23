@@ -1,4 +1,5 @@
 ---
+published: false
 title: Server 2022 - Create Organizational Units and Group Policies
 description: Create Organizational Units in Active Directory on Server 2022 and build your first Group Policy Objects to manage users and computers from one place.
 date: '2022-12-25 09:00:00'

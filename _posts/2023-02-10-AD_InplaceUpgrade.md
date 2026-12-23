@@ -1,4 +1,5 @@
 ---
+published: false
 title: 'Upgrade Domain Controllers to a Newer Windows Server'
 description: Run adprep /forestprep and adprep /domainprep /gpprep before an in-place domain controller upgrade, with the supported paths from Server 2008 to 2022.
 date: '2023-02-10 08:00:00'

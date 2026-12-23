@@ -1,4 +1,5 @@
 ---
+published: false
 title: Server 2022 - Azure AD Connect Sync
 description: Install Azure AD Connect on Server 2022, start with a test group, add Seamless SSO via GPO and group-based licensing, then extend the sync to all OUs.
 date: '2022-12-28 09:00:00'
