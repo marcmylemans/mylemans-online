@@ -1,4 +1,6 @@
 ---
+# Taken offline Dec 2026: script not tested, see LEGACY_PATHS in server.js.
+published: false
 title: "Create a VLAN with the UniFi API"
 description: Python script that creates multiple VLANs on a UniFi site through the controller API from a list of VLAN IDs and names.
 date: '2023-02-05 08:00:00'

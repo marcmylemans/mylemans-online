@@ -31,7 +31,7 @@ I also rebuilt into a brand-new site rather than the old one. That way nothing s
 
 ## Rebuilding the controller without clicking
 
-You can rebuild a controller by clicking through the web UI with a printout of the old config next to you. You can also mistype VLAN 334 and find out three weeks later. The web UI talks to an API anyway, so I fed the recovered config straight into that API: networks, port profiles, Wi-Fi networks, user groups, site settings. If you've never used it, my posts on [creating a VLAN](/posts/UnifiAPI_CreateVlan/) and [creating a site](/posts/UnifiAPI_CreateNewSite/) with the UniFi API are a gentle start.
+You can rebuild a controller by clicking through the web UI with a printout of the old config next to you. You can also mistype VLAN 334 and find out three weeks later. The web UI talks to an API anyway, so I fed the recovered config straight into that API: networks, port profiles, Wi-Fi networks, user groups, site settings.
 
 What you need to know on UniFi OS Server <!-- VERIFY: behaviour on newer Network application versions -->:
 
