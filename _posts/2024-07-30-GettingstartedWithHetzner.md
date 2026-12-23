@@ -8,10 +8,7 @@ image: {path: /assets/img/posts/covers/gettingstartedwithhetzner.jpg, alt: 'Hetz
 ---
 
 ## 1. Open Hetzner Cloud
-> **Disclosure:** the Hetzner link below is my referral link. I may get something back if you sign up through it. You can also go to [hetzner.com/cloud](https://www.hetzner.com/cloud) directly.
-{: .prompt-warning }
-
-Go to [Hetzner Cloud](https://hetzner.cloud/?ref=AVos7cZTU8pW){:rel="sponsored noopener" target="_blank"} (referral link) and click **REGISTER NOW**.  
+Go to [Hetzner Cloud](https://www.hetzner.com/cloud) and click **REGISTER NOW**.  
 
 ![Click "REGISTER NOW"](/assets/img/steps-hetzner___30_07_25_10_24/step-1.webp)
 
