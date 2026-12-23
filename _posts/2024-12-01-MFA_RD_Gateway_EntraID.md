@@ -32,7 +32,7 @@ Before diving in, make sure you have:
 1. **An RD Gateway Server:** [Installed and operational](/posts/Remote-Desktop-Services-Part1/).  
 2. **Microsoft Entra ID:** [With user accounts synced](/posts/EntraID_Cloud_Sync_SSO/).  
 3. **Microsoft Entra P1 or P2 License:** Required for MFA functionality.  
-4. **NPS Role:** Installed on a domain member server or controller.  
+4. **A separate NPS server:** The NPS extension goes on a domain member server that is not the RD Gateway. On the gateway itself it can't do MFA. Every sign-in that goes through that NPS server will ask for MFA, so don't share it with your Wi-Fi or VPN unless you want MFA there too.  
 5. **Administrator Access:** To configure server settings and Microsoft Entra ID.  
 
 ---
@@ -181,7 +181,7 @@ Ensure that the RD Gateway is correctly forwarding authentication requests to th
 
 3. **Verify Authentication Settings:**
 
-   - Under **Authentication**, ensure that **Authenticate requests on this server** is selected, and that the **Forwarding Connection Request** settings are correctly pointing to your NPS server group.
+   - Under **Forwarding Connection Request**, click **Authentication** and check that requests are forwarded to the remote RADIUS server group **TS GATEWAY SERVER GROUP**. If **Authenticate requests on this server** is selected instead, the gateway approves the sign-in itself and nobody gets an MFA prompt.
 
 4. **Close Dialog:**
 
@@ -241,8 +241,7 @@ Now, we'll configure the NPS server (where the NPS extension is installed) to ac
 4. **Adjust Constraints:**
 
    - Go to the **Constraints** tab.
-   - Under **Authentication Methods**, uncheck all methods except **Unencrypted authentication (PAP, SPAP)**.
-   - **Important**: For security, ensure that your RD Gateway is using SSL/TLS to encrypt the connection since we're allowing unencrypted authentication at this stage.
+   - Under **Authentication Methods**, check **Allow clients to connect without negotiating an authentication method**. This is what [Microsoft's RD Gateway guide](https://learn.microsoft.com/entra/identity/authentication/howto-mfa-nps-extension-rdg) uses.
 
 5. **Finalize Policy:**
 

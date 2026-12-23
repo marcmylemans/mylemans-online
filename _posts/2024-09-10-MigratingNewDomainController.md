@@ -19,7 +19,15 @@ Migrating to a new domain controller might sound like a daunting task, but with 
 Before you jump into the migration, it’s important to do a few checks to ensure everything’s good to go:
 
 - **Check the functional level of the old domain controller** — make sure it’s supported!
-- If you’re still using **FRS** (File Replication Service), it’s time to upgrade to **DFSR** (Distributed File System Replication) for **SYSVOL**. Remember, this requires a **domain functional level of 2008 or higher**.
+- **Check that replication is healthy** before you change anything. Fix what these report first:
+
+  ```powershell
+  repadmin /replsummary
+  dcdiag /e /q
+  ```
+
+- **Back up the system state** of at least one domain controller per domain. Raising levels and the last SYSVOL step can't simply be undone.
+- If you’re still using **FRS** (File Replication Service), it’s time to upgrade to **DFSR** (Distributed File System Replication) for **SYSVOL**. This requires a **domain functional level of 2008 or higher**. Windows Server 2019 and later can't be promoted in a domain that still uses FRS.
 
 ### How to Check the Forest Functional Level
 
@@ -28,6 +36,9 @@ You can check your forest functional level using a simple PowerShell command:
 ```powershell
 Get-ADForest | fl Name,ForestMode
 ```
+
+> Every domain controller must run at least the Windows version of the level you pick. Raise the domain first, then the forest.
+{: .prompt-warning }
 
 ### Raising the Forest Functional Level
 
@@ -42,7 +53,7 @@ If your forest functional level needs an upgrade, follow these steps:
 Need to raise the domain functional level? No problem:
 
 1. From the **Server Manager** panel, click on Tools and then select **Active Directory Users and Computers**.
-2. Right-click on the root domain from the pane on the left, and then click on **Properties**.
+2. Right-click your domain in the pane on the left and choose **Raise domain functional level**.
 3. Choose the appropriate level from the list and click **Raise**.
 
 > **Tip:** Speed up replication across your domain by running this command:
@@ -93,6 +104,9 @@ Dfsrmig /getmigrationstate
 ```
 
 ### Step 4: Migrate to the Eliminated State
+
+> **There's no way back from this step.** Until now you can return to an earlier state with `Dfsrmig /setglobalstate`. After **Eliminated** you can't. Only continue when every domain controller reports **Redirected** and SYSVOL and Group Policy work as they should.
+{: .prompt-warning }
 
 Finally, migrate to the **Eliminated** state:
 
@@ -171,7 +185,21 @@ Here are some important steps to finalize your migration:
 - **Check static IP configurations:** Don’t forget to update any **statically configured network devices** (such as servers, printers, or network hardware) to point to the new domain controller for DNS and other services.
 - **Backup your new domain controller:** Before decommissioning the old server, take a backup of your new domain controller to ensure you have a restore point if needed.
 
-Once you’ve completed these checks, you can safely decommission the old server if it’s no longer needed.
+## 6. Demote the Old Domain Controller
+
+Don't just switch the old server off. Active Directory would keep looking for it, and you'd be cleaning up leftover records later. Check first that the FSMO roles have moved:
+
+```powershell
+netdom query fsmo
+```
+
+A good test is to shut the old server down for a few days and see who complains. Start it again before you demote it. Then run this on the old server:
+
+```powershell
+Uninstall-ADDSDomainController
+```
+
+It asks for a new local administrator password and restarts as a normal member server. In **Server Manager** you get the same wizard when you remove the AD DS role. After that, remove the role, check that the old name is gone from DNS and from **Active Directory Sites and Services**, then run `repadmin /replsummary` once more.
 
 ---
 
