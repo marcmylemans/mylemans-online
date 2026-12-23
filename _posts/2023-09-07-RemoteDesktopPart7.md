@@ -1,4 +1,5 @@
 ---
+published: false
 title: Remote Desktop Services, Securing it with Azure MFA
 description: 'Part 7 of the Server 2022 RDS series: install the Azure MFA NPS Extension on the RD Gateway, plus the number-matching registry key. With a warning about REQUIRE_USER_MATCH.'
 date: '2023-09-07 08:00:00'

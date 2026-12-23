@@ -1,4 +1,5 @@
 ---
+published: false
 title: Server 2022 - Installing Hyper-V Role
 description: Install the Hyper-V role on Windows Server 2022 through Server Manager and PowerShell, then do the initial configuration before creating your first VM.
 date: '2022-12-17 08:00:00'

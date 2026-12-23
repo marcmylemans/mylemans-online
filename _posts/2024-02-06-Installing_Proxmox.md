@@ -1,4 +1,5 @@
 ---
+published: false
 title: Installing Proxmox
 description: 'Video of a first Proxmox VE install: the country detection hang fixed by replugging the network cable, picking the disk and setting FQDN and static IP.'
 date: '2024-02-06 08:00:00'
