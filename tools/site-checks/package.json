@@ -1,0 +1,14 @@
+{
+  "name": "mylemans-online-site-checks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pull request checks for the built site. Kept apart from the root package.json so none of this ends up in the Docker image.",
+  "scripts": {
+    "links": "node check-links.js",
+    "ui": "node check-ui.js"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1"
+  }
+}
