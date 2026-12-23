@@ -1,0 +1,12 @@
+---
+layout: null
+permalink: /blog/search-text.json
+sitemap: false
+---
+{%- comment %} The words inside each post, for the blog search. Separate from search.json so
+titles are searchable right away while this larger file is still loading. {% endcomment -%}
+{
+{%- for p in site.posts %}
+  {{ p.url | relative_url | jsonify }}: {{ p.content | strip_html | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&amp;", "&" | normalize_whitespace | jsonify }}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+}
