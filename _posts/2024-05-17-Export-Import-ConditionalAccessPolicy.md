@@ -1,10 +1,10 @@
 ---
-title: How to Export and Import Conditional Access Policy's
+title: How to Export and Import Conditional Access Policies
 description: 'Back up and restore Entra Conditional Access policies with PowerShell: export to JSON and import again through the Microsoft.Graph and Graph.Beta modules.'
 date: '2024-05-17 08:00:00'
 categories: [Entra ID & Intune]
 tags: [azure, conditional access, powershell, export, import, tutorial, youtube]
-image: {path: /assets/img/posts/covers/export-import-conditionalaccesspolicy.jpg, alt: How to Export and Import Conditional Access Policy's}
+image: {path: /assets/img/posts/covers/export-import-conditionalaccesspolicy.jpg, alt: How to Export and Import Conditional Access Policies}
 ---
 
 # Export and Import Azure Conditional Access Policies

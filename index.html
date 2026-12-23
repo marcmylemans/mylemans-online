@@ -117,9 +117,10 @@ layout: null
 
         {%- if featured %}
         {%- assign fcover = featured.image.path | default: featured.image | default: site.default_image %}
+        {%- capture srcset %}{% include cover-srcset.html cover=fcover %}{% endcapture -%}
         <a class="featured-post" href="{{ featured.url | relative_url }}">
           <div class="featured-post-media">
-            <img src="{{ fcover | relative_url }}" alt="" loading="eager" onerror="this.remove()" />
+            <img src="{{ fcover | relative_url }}"{% if srcset != "" %} srcset="{{ srcset }}" sizes="(max-width: 900px) 92vw, 460px"{% endif %} alt="" loading="eager" fetchpriority="high" onerror="this.remove()" />
           </div>
           <div class="featured-post-body">
             <p class="featured-post-meta"><span class="featured-post-label">Latest post</span><span>{{ featured.date | date: "%b %-d, %Y" }}</span></p>

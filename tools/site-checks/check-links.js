@@ -68,6 +68,11 @@ const idsOf = (html) => new Set([...html.matchAll(/\s(?:id|name)=["']([^"']+)["'
         problems.push(`${key}: the page exists, but has no #${hash} (linked from ${where})`);
       }
     }
+    // Not an error: without small versions the site shows the normal cover.
+    const posts = JSON.parse(fs.readFileSync(path.join(publicDir, 'blog/search.json'), 'utf8'));
+    for (const p of posts.filter((x) => !x.srcset)) {
+      console.log(`${process.env.GITHUB_ACTIONS ? '::warning title=No small cover::' : '  note: '}${p.url} has no small cover. Run: python3 tools/thumbs/make_thumbs.py`);
+    }
     console.log(`Checked ${targets.size} internal links on ${files.length} pages.`);
   } finally { stop(); }
 
