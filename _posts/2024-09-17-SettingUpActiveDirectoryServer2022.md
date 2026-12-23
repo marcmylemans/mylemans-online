@@ -116,6 +116,12 @@ Organize users, computers, and servers into **OUs** for easier management. For e
 
 ```
 
+In this video I create the OUs and the first Group Policies:
+
+{% youtube "https://youtu.be/fG_hd0G9wo8" %}
+
+How I set up the policies themselves is in [Group Policy Best Practices](/posts/GroupPolicyBestPracticesServer2022/).
+
 ### 4. Change Default OUs for New Users and Computers  
 By default, new user and computer accounts go into generic containers. You can redirect them to specific OUs to keep things organized.
 

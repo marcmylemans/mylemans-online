@@ -99,6 +99,13 @@ const LEGACY_PATHS = [
   [/^\/feed\/?$/i, '/feed.xml'],
   [/^\/posts\/?$/i, '/blog/'],
   [/^\/(assets\/)?media-kit-mylemans-online\.pdf$/i, '/sponsor.html'],   // media kit withdrawn Oct 2026
+  // Merged into a longer post on the same subject (Dec 2026).
+  [/^\/posts\/CreateOUAndGPO\/?$/i, '/posts/SettingUpActiveDirectoryServer2022/'],
+  [/^\/posts\/AzureADConnectSync\/?$/i, '/posts/EntraID_Cloud_Sync_SSO/'],
+  [/^\/posts\/AD_Connect__2_AD_Forests_with_1_AD_Connect_server\/?$/i, '/posts/EntraID_Cloud_Sync_SSO/'],
+  [/^\/posts\/IntuneAppsAndPolicy\/?$/i, '/posts/how-to-migrate-ad-to-entra-id-using-intune/'],
+  [/^\/posts\/Azure__Migrate_Group_Policys_to_Intune\/?$/i, '/posts/how-to-migrate-ad-to-entra-id-using-intune/'],
+  [/^\/posts\/AD_InplaceUpgrade\/?$/i, '/posts/Upgrading_A_Server_2012_R2_Domain_Controller_To_Server_2019/'],
   // Offline since Dec 2026 until the scripts are tested. 302, so the URLs can come back.
   [/^\/posts\/UnifiAPI_Create(NewSite|Vlan|PPSK)\/?$/i, '/posts/rebuild-lost-unifi-controller-netbox/', 302],
 ];

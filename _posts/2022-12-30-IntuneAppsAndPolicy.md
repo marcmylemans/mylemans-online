@@ -1,4 +1,5 @@
 ---
+published: false
 title: Intune - Applications and Policies
 description: Deploy the Office suite and apply Administrative Templates through Intune to Hybrid Azure AD joined Windows 11 devices from the earlier setup.
 date: '2022-12-30 09:00:00'

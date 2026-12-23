@@ -11,6 +11,11 @@ Welcome to our tutorial on upgrading an older Server 2012 R2 domain controller t
 
 {% youtube "https://youtu.be/61H8PYeK0sw" %}
 
+In place works, but it isn't the first choice. Microsoft recommends a clean server that you promote, after which you demote the old one. I wrote that route down in [Migrating to a New Domain Controller](/posts/MigratingNewDomainController/).
+
+> **Check SYSVOL first.** If your domain still replicates SYSVOL with FRS, move it to DFSR before you upgrade to Server 2019 or later. The in-place upgrade doesn't stop you, but the move can get stuck afterwards and SYSVOL stops being shared. Microsoft describes it in [this article](https://learn.microsoft.com/troubleshoot/windows-server/networking/sysvol-dfsr-migration-fails-after-in-place-upgrade).
+{: .prompt-warning }
+
 ### Key Steps for In-Place Domain Controller Upgrade
 
 - **Preparing for Upgrade**: Before initiating the upgrade, ensure you run `adprep /forestprep` and `adprep /domainprep` manually. These commands prepare your forest and domain for the new server version.
@@ -43,6 +48,8 @@ Then prepare the domain. Once per domain is enough, not once per domain controll
 ```powershell
 Adprep /domainprep /gpprep
 ```
+
+For the details, see [Microsoft's guide to upgrading domain controllers](https://learn.microsoft.com/windows-server/identity/ad-ds/deploy/upgrade-domain-controllers).
 
 ### Conclusion
 

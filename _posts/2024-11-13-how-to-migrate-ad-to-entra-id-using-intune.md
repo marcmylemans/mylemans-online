@@ -72,6 +72,10 @@ Migrating your Group Policy Objects (GPOs) to Intune allows for centralized mana
 1. Assign the new policy to the `SG_AutoPilotDevices` group.
 2. Review and modify settings as necessary.
 
+I also made a separate video about moving Group Policies to Intune:
+
+{% youtube "https://youtu.be/dlXJSxbpRgo" %}
+
 ---
 
 ## 3. Configuring Applications in Intune
@@ -100,6 +104,10 @@ For applications that users can choose to install:
 
 1. Set **Assignment** to **Available for enrolled devices**.
 2. Assign to the relevant user groups.
+
+In this older video I deploy Office and set Administrative Templates through Intune, on hybrid joined Windows 11 devices:
+
+{% youtube "https://youtu.be/PIu7nZ1jMOQ" %}
 
 ---
 

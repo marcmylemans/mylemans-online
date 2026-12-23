@@ -155,6 +155,23 @@ For enhanced integration, consider using Cloud Sync with Cloud Kerberos Trust. T
 You can follow my detailed guide on setting up Cloud Kerberos Trust here:
 [Windows Hello for Business - Cloud Kerberos trust deployment](/posts/WHFB_CloudKerberosTrustDeployment/)
 
+## When you need Entra Connect Sync instead
+
+Cloud Sync doesn't cover everything. You still need Microsoft Entra Connect Sync, the old Azure AD Connect, if you filter on attribute values, have more than 150,000 objects in one domain or use groups with more than 50,000 members. Microsoft keeps [a comparison of the two](https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/connect-to-cloud-sync-decision-guide).
+
+> **Already running Entra Connect Sync?** Upgrade to version 2.6.84.0 or later and switch to application-based authentication by 7 April 2027. [Microsoft says](https://learn.microsoft.com/entra/identity/hybrid/connect/reference-connect-version-history) the sync stops after that date if you don't. You can only get the installer from the Entra admin center now.
+{: .prompt-warning }
+
+My video is from 2022, when it was still called Azure AD Connect, so you'll see older names on screen. I sync one test security group first, set up single sign-on and licences for it, then extend the sync to all OUs.
+
+{% youtube "https://youtu.be/2XeRcNKzuUM" %}
+
+### Two forests, one Entra Connect server
+
+One server can also sync two separate forests. In this video I set that up, including the DNS forwarding between them. The server has to be able to reach both forests. If it can't, use Cloud Sync, which does support forests that aren't connected to each other.
+
+{% youtube "https://youtu.be/MpMrnlDbdwc" %}
+
 ## Final Recap
 
 Congratulations! You’ve successfully:

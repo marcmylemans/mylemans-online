@@ -1,4 +1,5 @@
 ---
+published: false
 title: AD Connect - 2 AD Forests with 1 AD Connect server
 description: Video on syncing two separate Active Directory forests to one Azure AD tenant with a single AD Connect server, including the DNS forwarding between them.
 date: '2023-07-06 08:00:00'
