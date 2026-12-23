@@ -58,21 +58,20 @@ This is where I spent the most time, so let me give you the honest version of bo
 
 ## The VLAN layout
 
+The addresses in this post are examples, not the ones I use at home.
+
 | VLAN | Purpose | Subnet | Interface | MTU |
 |---|---|---|---|---|
-| 2 | Management | 10.48.2.0/24 | `vmbr0.2` (port A, tagged) | 1500 |
-| 30 | Virtual machines | 10.48.30.0/24 | `vmbr0` (port A, **untagged**) | 1500 |
-| 50 | Ceph | 10.48.50.0/24 | port B, bare | **9000** |
-| 51 | Corosync ring0 | 10.48.51.0/24 | `vmbr0.51` (port A, tagged) | 1500 |
+| 2 | Management | 10.10.2.0/24 | `vmbr0.2` (port A, tagged) | 1500 |
+| 30 | Virtual machines | 10.10.30.0/24 | `vmbr0` (port A, **untagged**) | 1500 |
+| 50 | Ceph | 10.10.50.0/24 | port B, bare | **9000** |
+| 51 | Corosync ring0 | 10.10.51.0/24 | `vmbr0.51` (port A, tagged) | 1500 |
 
 Three deliberate choices in there.
 
 **Management gets its own VLAN.** My original layout had the hypervisor sitting on the VM subnet, which is how a lot of homelabs end up by default. Moving it to VLAN 2 means `vmbr0` carries no IP at all: VMs still reach VLAN 30 through it, the host just does not participate.
 
 **VLAN 30 is untagged on the wire.** Proxmox assigns any VM without a tag to the bridge's default PVID, so untagged VM frames leave the node untagged and the switch drops them into VLAN 30. VMs needing another VLAN get an explicit tag. One consequence: never use VLAN 1 for anything, because a VM tagged `1` behaves identically to an untagged one.
-
-![Table of the four VLANs used by the cluster with subnets, CIDR, usable ranges and gateways](/assets/img/posts/proxmox-ceph-cluster/vlan-layout-plan.png)
-_The layout I settled on. Management on its own VLAN was a late change, and the right one._
 
 **Corosync rings sit on different physical ports.** Ring0 on VLAN 51 (port A), ring1 on VLAN 50 (port B). Corosync runs its links in passive mode, so ring1 carries nothing unless ring0 fails and never competes with Ceph in normal operation. But it means a dead cable on port A does not cost you both rings. A bond cannot give you that, because both rings ride the same aggregate.
 
@@ -90,7 +89,7 @@ iface lo inet loopback
 # 1GbE, kept as a management fallback on VLAN 2. Not bridged.
 auto eno1
 iface eno1 inet static
-        address 10.48.2.211/24
+        address 10.10.2.211/24
 
 # --- Port A: management, VM traffic, corosync ring0 ---
 iface enp1s0f0 inet manual
@@ -105,17 +104,17 @@ iface vmbr0 inet manual
 
 auto vmbr0.2
 iface vmbr0.2 inet static
-        address 10.48.2.201/24
-        gateway 10.48.2.1
+        address 10.10.2.201/24
+        gateway 10.10.2.1
 
 auto vmbr0.51
 iface vmbr0.51 inet static
-        address 10.48.51.201/24
+        address 10.10.51.201/24
 
 # --- Port B: Ceph only. No bridge, so jumbo is safe here. ---
 auto enp1s0f1
 iface enp1s0f1 inet static
-        address 10.48.50.201/24
+        address 10.10.50.201/24
         mtu 9000
 ```
 
@@ -126,7 +125,7 @@ Apply with `ifreload -a`, one node at a time, checking you can still reach it be
 ## Verify jumbo before you touch Ceph
 
 ```bash
-ping -M do -s 8972 -c3 10.48.50.202
+ping -M do -s 8972 -c3 10.10.50.202
 ```
 
 8972 is 9000 minus 28 bytes of headers. If that fails while a normal ping works, your switch jumbo setting did not take. Fix it now, because Ceph on an inconsistent MTU fails in ways that look convincingly like a hardware fault.
@@ -148,13 +147,13 @@ Corosync ring0 on VLAN 51, ring1 on VLAN 50:
 ```bash
 # pve1
 pvecm create labcluster \
-  --link0 address=10.48.51.201,priority=100 \
-  --link1 address=10.48.50.201,priority=50
+  --link0 address=10.10.51.201,priority=100 \
+  --link1 address=10.10.50.201,priority=50
 
 # pve2 and pve3, joining by hostname (this matters, see below)
 pvecm add pve1.lab.mylemans.online \
-  --link0 address=10.48.51.202 \
-  --link1 address=10.48.50.202
+  --link0 address=10.10.51.202 \
+  --link1 address=10.10.50.202
 ```
 
 Then check **both rings**, not just quorum. A dead ring1 is completely silent in `pvecm status`:
@@ -167,7 +166,7 @@ Ceph next, pinned to the Ceph network:
 
 ```bash
 pveceph install          # all three nodes
-pveceph init --network 10.48.50.0/24
+pveceph init --network 10.10.50.0/24
 pveceph mon create       # all three nodes
 pveceph mgr create       # at least two
 ```
@@ -178,10 +177,10 @@ One check is worth more than all the others here:
 ceph mon dump
 ```
 
-The MON addresses must be on `10.48.50.x`. If a MON bound to your management network, Ceph works perfectly and every byte of replication quietly runs over the wrong link at MTU 1500. You will not find out until you benchmark.
+The MON addresses must be on `10.10.50.x`. If a MON bound to your management network, Ceph works perfectly and every byte of replication quietly runs over the wrong link at MTU 1500. You will not find out until you benchmark.
 
 ![Proxmox Ceph setup wizard with the public network set to the dedicated Ceph subnet](/assets/img/posts/proxmox-ceph-cluster/ceph-setup-wizard-configuration.png)
-_Pinning Ceph to 10.48.50.0/24 at init. Leave the cluster network blank when both would use the same physical link._
+_Pinning Ceph to 10.10.50.0/24 at init. Leave the cluster network blank when both would use the same physical link._
 
 ## The four things that actually broke
 
@@ -217,7 +216,7 @@ Every node needs entries for all three nodes, not just for itself.
 ### 3. Hostname verification failed on join
 
 ```
-500 Can't connect to 10.48.51.201:8006 (hostname verification failed)
+500 Can't connect to 10.10.51.201:8006 (hostname verification failed)
 ```
 
 ![Terminal showing pvecm add failing with a 500 hostname verification failed error](/assets/img/posts/proxmox-ceph-cluster/pvecm-add-hostname-verification-failed.png)
