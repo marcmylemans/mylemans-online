@@ -511,20 +511,20 @@
 
           // Key event: counted only after the API accepted the address.
           trackEvent("newsletter_signup", {
-            signup_source: location.pathname === "/" ? "home" : "post",
+            signup_source: location.pathname === "/" ? "home" : location.pathname.indexOf("/blog/") === 0 ? "blog" : "post",
           });
 
           // Subscribers can download the cluster planner without a second signup.
           try { window.localStorage.setItem("cp-unlocked", "1"); } catch (e2) {}
 
-          var card = form.closest(".newsletter-card");
+          var card = form.closest(".newsletter-card, .sidebar-card");
           if (card) {
             var formEl = card.querySelector(".newsletter-form-inline");
             if (formEl) {
               formEl.outerHTML =
                 '<div class="newsletter-success" role="status">' +
                   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' +
-                  ' Subscribed. <a href="/cluster-kit/#u=1">Open the cluster planner</a> (the link is in your inbox too).' +
+                  '<span>Subscribed. <a href="/cluster-kit/#u=1">Open the cluster planner</a> (the link is in your inbox too).</span>' +
                 '</div>';
             }
           }

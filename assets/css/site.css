@@ -683,6 +683,28 @@ a { color: var(--color-accent); }
 html[data-theme="dark"] .newsletter-error { color: #fca5a5; }
 .newsletter-success svg, .safetunnel-success svg { flex: none; }
 
+/* Buttons are easy to hit with a thumb wherever the mobile menu is used. */
+@media (max-width: 900px) {
+  .btn, .cp-section .btn-sm, .newsletter-form-inline input { min-height: 44px; }
+  .theme-toggle { min-width: 44px; }
+}
+
+/* Newsletter form in the blog sidebar. That card is dark in both themes. */
+.sidebar-card-dark .newsletter-form-inline { flex-direction: column; max-width: none; margin: 0; }
+.sidebar-card-dark .newsletter-form-inline input { flex: none; width: 100%; background: #1e293b; color: #f1f5f9; border-color: #64748b; }
+.sidebar-card-dark .newsletter-form-inline input::placeholder { color: #94a3b8; }
+.sidebar-card-dark a:not(.btn) { color: #93c5fd; }
+.sidebar-card-dark .newsletter-error { color: #fca5a5; text-align: left; }
+.sidebar-card-dark .newsletter-success { color: #f1f5f9; padding: 0.8rem 1rem; }
+.sidebar-card .sidebar-note { font-size: 0.8rem; color: #94a3b8; }
+
+/* Design review card on the contact page. */
+.contact-review { margin-bottom: 1.5rem; border-left: 4px solid var(--color-accent); }
+.contact-review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.contact-review-actions span { flex: 1 1 16rem; font-size: 0.9rem; color: var(--color-text-muted); }
+.contact-review-actions .link { text-decoration: underline; }
+.contact-review-more { margin-bottom: 0; }
+
 /* Lists of links: enough height to tap each one. */
 .link-list li { padding: 0.25rem 0; }
 
