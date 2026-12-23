@@ -101,6 +101,11 @@ const LEGACY_PATHS = [
   [/^\/(assets\/)?media-kit-mylemans-online\.pdf$/i, '/sponsor.html'],   // media kit withdrawn Oct 2026
   // Offline since Dec 2026 until the scripts are tested. 302, so the URLs can come back.
   [/^\/posts\/UnifiAPI_Create(NewSite|Vlan|PPSK)\/?$/i, '/posts/rebuild-lost-unifi-controller-netbox/', 302],
+  // Retired (Dec 2026): too thin or out of date.
+  [/^\/posts\/AzureCompanyBranding\/?$/i, '/categories/entra-id-intune/'],
+  [/^\/posts\/Server_2022__CodeTwo__Active_Directory_Photos\/?$/i, '/categories/active-directory/'],
+  [/^\/posts\/CrowdStrike\/?$/i, '/categories/security/'],
+  [/^\/posts\/WindowsSecurityConfigurationFrameworkExplained\/?$/i, '/posts/GroupPolicyBestPracticesServer2022/'],
 ];
 app.use((req, res, next) => {
   const p = req.path;
