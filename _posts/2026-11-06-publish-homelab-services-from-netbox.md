@@ -81,7 +81,7 @@ That way a DNS name never points at Traefik before Traefik knows what to do with
 
 The plan is to run this from a NetBox event rule whenever a Service changes, plus every 15 minutes as a safety net. For now I still click Run.
 
-![NetBox PublishServices run log: two routes written to Traefik and thirteen tiles written to myapps, addresses blurred](/assets/img/posts/netbox-publish-services/publish-run.png){: w="1303" h="924" }
+![NetBox PublishServices run log: two routes written to Traefik and thirteen tiles written to myapps, addresses and some app names blurred](/assets/img/posts/netbox-publish-services/publish-run.png){: w="1303" h="924" }
 _Two real routes, eleven link-only tiles for the NAS apps, done in about five seconds._
 
 ## The certificate that wasn't mine
@@ -132,7 +132,7 @@ Every part of a tile comes from the Service in NetBox:
 
 Two Homepage details worth knowing. It refuses requests for host names it doesn't know, so the compose file sets `HOMEPAGE_ALLOWED_HOSTS` to the dashboard's own name. And tiles are only written when `MYAPPS=1` is set in the publish settings, so I could switch the feature on after the receive script was in place.
 
-![The myapps Homepage dashboard after the first publish, with an Apps group and a NAS group](/assets/img/posts/netbox-publish-services/myapps.png){: w="1372" h="874" }
+![The myapps Homepage dashboard after the first publish, with an Apps group and a NAS group, some apps blurred](/assets/img/posts/netbox-publish-services/myapps.png){: w="1372" h="874" }
 
 The first run with tiles failed with this:
 
@@ -162,7 +162,7 @@ An app that disappears from TrueNAS keeps its Service but gets the `verify` tag 
 
 Apps on the host network publish no port mapping, so for those the sync takes the port from their portal link instead. Plex and UrBackup report neither, so those two get added by hand.
 
-![NetBox device page for the TrueNAS box with its eleven app Services and their port mappings, site and IP blurred](/assets/img/posts/netbox-publish-services/medianas.png){: w="1072" h="912" }
+![NetBox device page for the TrueNAS box with its eleven app Services and their port mappings, blurred where they name my setup](/assets/img/posts/netbox-publish-services/medianas.png){: w="1072" h="912" }
 
 ### NetBox 4.7 moved the ports
 
@@ -176,7 +176,7 @@ NetBox 4.7 changed how a Service stores its ports. Instead of a `protocol` and a
 
 The first committed run catalogued 11 apps and skipped 4: a database, a tunnel client and the two that report no ports.
 
-![TrueNAS apps sync run log: 15 apps found, 11 catalogued, 4 skipped without a published TCP port](/assets/img/posts/netbox-publish-services/truenas-sync.png){: w="1288" h="938" }
+![TrueNAS apps sync run log: 15 apps found, 11 catalogued, 4 skipped without a published TCP port, some names blurred](/assets/img/posts/netbox-publish-services/truenas-sync.png){: w="1288" h="938" }
 
 ## What I'd tell a friend doing this
 
