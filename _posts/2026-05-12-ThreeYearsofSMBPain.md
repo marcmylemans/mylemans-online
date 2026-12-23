@@ -167,7 +167,7 @@ For that second track we lined up a few changes:
 
 **SMB Bandwidth Throttling** was enabled on the clients (`EnableBandwidthThrottling: True`). Useful on a laptop occasionally syncing OneDrive. Bad idea on a fixed workstation hitting a database share all day long.
 
-**Time service drift.** The DC was pulling time from `pool.ntp.org` and occasionally failed even to resolve the NTP pool name in DNS. With drift exceeding five seconds we were genuinely lucky Kerberos did not start failing. We moved that to a reliable local NTP source.
+**Time service drift.** The DC was pulling time from `pool.ntp.org` and occasionally failed even to resolve the NTP pool name in DNS. The clock was more than five seconds off. Kerberos allows five minutes by default, so logons weren't failing yet, but a DC that can't reliably reach its time source can drift further. We moved that to a reliable local NTP source.
 
 **SMB1 was still enabled** on the DC. No reason for that in 2026. Disabled it. Also closes a noisy protocol negotiation step that some clients still try first.
 
