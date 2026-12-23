@@ -30,7 +30,8 @@ layout: default
   {%- assign has_video = false %}{% if content contains "youtube.com/embed" %}{% assign has_video = true %}{% endif %}
   {%- if cover and page.image != false and has_video == false %}
   <div class="container post-container">
-    <img class="post-cover" src="{{ cover | relative_url }}" alt="{{ page.image.alt | default: page.title }}" loading="eager" onerror="this.remove()" />
+    {%- capture srcset %}{% include cover-srcset.html cover=cover %}{% endcapture %}
+    <img class="post-cover" src="{{ cover | relative_url }}"{% if srcset != "" %} srcset="{{ srcset }}, {{ cover | relative_url }} {{ site.data.thumbs[cover].w }}w" sizes="(max-width: 728px) 92vw, 680px"{% endif %} alt="{{ page.image.alt | default: page.title }}" loading="eager" onerror="this.remove()" />
   </div>
   {%- endif %}
 

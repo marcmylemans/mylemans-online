@@ -7,7 +7,7 @@ tags: [server 2022, azure, hybrid, autopilot, intune, active directory, tutorial
 image: {path: /assets/img/posts/Jp_kmppB_Fk.jpg, alt: AutoPilot - Hybrid Azure AD}
 ---
 
-In this video we will be using the power of Autopilot / Intune / Active Directory Group Policy's to create a Hybrid Azure Joined Device.
+In this video we will be using the power of Autopilot / Intune / Active Directory Group Policies to create a Hybrid Azure Joined Device.
 
 **Make sure to watch the following guide first: [Active Directory - Hybrid Join](https://blog.mylemans.online/posts/Windows11HybridADJoin/)**
 

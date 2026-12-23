@@ -188,7 +188,8 @@
     var inside = snippet(p, q);
     return (
       '<a class="post-row" href="' + esc(p.url) + '">' +
-        '<div class="post-row-thumb"><img src="' + esc(p.image) + '" alt="" loading="lazy" onerror="this.remove()"></div>' +
+        '<div class="post-row-thumb"><img src="' + esc(p.image) + '"' +
+          (p.srcset ? ' srcset="' + esc(p.srcset) + '" sizes="(max-width: 600px) 85vw, 168px"' : "") + ' alt="" loading="lazy" onerror="this.remove()"></div>' +
         '<div class="post-row-body">' +
           '<p class="post-row-meta">' +
             (p.categories && p.categories.length ? '<span class="post-row-cat">' + esc(p.categories.join(" · ")) + '</span><span aria-hidden="true">·</span>' : "") +

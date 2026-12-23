@@ -62,6 +62,20 @@ RESEND_API_KEY=... node server.js          # http://localhost:80
 
 Or `docker compose up --build`.
 
+## Small versions of post covers
+
+The blog list, homepage cards and search show small WebP versions of the covers, from
+`assets/img/thumbs/`. After adding a post or changing a cover:
+
+```bash
+pip install pillow
+python3 tools/thumbs/make_thumbs.py
+```
+
+Commit the new files and `_data/thumbs.json`. If you forget, the site shows the normal cover and the
+pull request checks give a warning. Images inside posts get their width and height at build time
+(`_plugins/image-sizes.rb`); nothing to do there.
+
 ## Pull request checks
 
 `.github/workflows/pr-checks.yml` runs on every pull request (and by hand from the Actions tab). It only

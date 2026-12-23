@@ -103,6 +103,14 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
       if (small.length) fail(`${p} (phone)`, `buttons under 44px high: ${small.join(', ')}`);
     }
 
+    // Local images in a post have a size, so the text doesn't jump while they load.
+    for (const p of ['/posts/publish-homelab-services-from-netbox/', newest]) {
+      await page.goto(base + p);
+      const bare = await page.evaluate(() => [...document.querySelectorAll('.post-content img')]
+        .filter((i) => i.src.startsWith(location.origin) && !(i.hasAttribute('width') || i.hasAttribute('height'))).map((i) => i.getAttribute('src')));
+      if (bare.length) fail(p, `images without width and height: ${bare.join(', ')}`);
+    }
+
     // Everything in a post stays inside the text column.
     for (const p of ['/posts/publish-homelab-services-from-netbox/', '/posts/papra-proxmox-paperless-ngx-alternative/', newest]) {
       for (const width of [390, 1280]) {

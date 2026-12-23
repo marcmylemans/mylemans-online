@@ -5,7 +5,7 @@ description: Video on migrating Group Policies from Active Directory to Microsof
 date: '2023-01-14 08:00:00'
 categories: [Entra ID & Intune]
 tags: []
-image: {path: /assets/img/posts/dlXJSxbpRgo.jpg, alt: Azure - Migrate Group Policy's to Intune!}
+image: {path: /assets/img/posts/dlXJSxbpRgo.jpg, alt: Azure - Migrate Group Policies to Intune!}
 ---
 {% youtube "https://www.youtube.com/watch?v=dlXJSxbpRgo" %}
 

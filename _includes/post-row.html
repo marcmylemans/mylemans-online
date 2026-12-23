@@ -1,8 +1,9 @@
 {%- assign p = include.post -%}
 {%- assign cover = p.image.path | default: p.image | default: site.default_image -%}
+{%- capture srcset %}{% include cover-srcset.html cover=cover %}{% endcapture -%}
 <a class="post-row" href="{{ p.url | relative_url }}">
   <div class="post-row-thumb">
-    <img src="{{ cover | relative_url }}" alt="" loading="lazy" onerror="this.remove()" />
+    <img src="{{ cover | relative_url }}"{% if srcset != "" %} srcset="{{ srcset }}" sizes="(max-width: 600px) 85vw, 168px"{% endif %} alt="" loading="lazy" onerror="this.remove()" />
   </div>
   <div class="post-row-body">
     <p class="post-row-meta">

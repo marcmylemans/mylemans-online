@@ -1,0 +1,5 @@
+{%- comment -%} srcset for a post cover, from _data/thumbs.json (tools/thumbs/make_thumbs.py).
+Empty when there are no small versions. Usage: {% include cover-srcset.html cover=path %} {%- endcomment -%}
+{%- assign t = site.data.thumbs[include.cover] -%}
+{%- if t["360"] %}{{ t["360"] | relative_url }} 360w{% endif -%}
+{%- if t["720"] %}, {{ t["720"] | relative_url }} 720w{% endif -%}
