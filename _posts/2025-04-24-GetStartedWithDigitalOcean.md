@@ -1,30 +1,29 @@
 ---
-title: 'DigitalOcean $200 Free Credit and First VPS Setup Guide'
-description: 'Claim the DigitalOcean $200 credit, create your first droplet, get off root, set up UFW and Fail2Ban in the right order, and make it ready for Docker.'
+title: 'DigitalOcean First VPS Setup Guide: Droplet to Docker'
+description: 'Create your first DigitalOcean droplet, get off root, set up UFW and Fail2Ban in the right order without locking yourself out, then get it ready for Docker.'
 date: 2025-04-24 09:00:00 +0200
 categories: [Cloud]
 tags: [digitalocean, vps, ubuntu, selfhosting, tutorial]
 image: {path: /assets/img/posts/7c4285c92df0.webp, alt: The DigitalOcean droplet creation screen}
 ---
 
-Renting a server sounds like something you need a budget approval for. It isn't. The smallest DigitalOcean droplet costs about the price of a coffee per month, and with my referral link you get $200 of credit to spend over 60 days, so your first two months of experimenting cost you nothing.
+Renting a server sounds like something you need a budget approval for. It isn't. The smallest DigitalOcean droplet costs about the price of a coffee per month, and new accounts get a small credit to try it with.
 
 By the end of this post you'll have an Ubuntu server running on a public IP, locked down properly, and ready for whatever you want to self-host on it. I'll walk through the account, the droplet, the hardening that people skip, and the one firewall command that locks you out of your own server if you run it in the wrong order.
 
-> **The short version:** sign up with the referral link, create an Ubuntu droplet with an SSH key (not a password), connect, update, allow OpenSSH in UFW *before* enabling UFW, install Fail2Ban, then install Docker. Ten minutes of work, and the box is yours.
+> **The short version:** sign up, create an Ubuntu droplet with an SSH key (not a password), connect, update, allow OpenSSH in UFW *before* enabling UFW, install Fail2Ban, then install Docker. Ten minutes of work, and the box is yours.
 {: .prompt-tip }
 
-## Claim the $200 credit first
+## Create your account
 
-Sign up through this link and the credit gets applied automatically:
+> **Disclosure:** the DigitalOcean links in this section are my referral links. If you sign up through one and spend $25, I get $25 in credit. You can also go to [digitalocean.com](https://www.digitalocean.com/) directly; the guide works the same.
+{: .prompt-warning }
 
-👉 **[Sign up to DigitalOcean here](https://m.do.co/c/e03b740d65fb)**
+[Sign up to DigitalOcean](https://m.do.co/c/e03b740d65fb){:rel="sponsored noopener" target="_blank"} (referral link)
 
-[![DigitalOcean Referral Badge](https://web-platforms.sfo2.cdn.digitaloceanspaces.com/WWW/Badge%201.svg)](https://www.digitalocean.com/?refcode=e03b740d65fb&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge)
+[![DigitalOcean Referral Badge](https://web-platforms.sfo2.cdn.digitaloceanspaces.com/WWW/Badge%201.svg)](https://www.digitalocean.com/?refcode=e03b740d65fb&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge){:rel="sponsored noopener" target="_blank"}
 
-You verify your email and add a payment method (card or PayPal) so they can filter out abuse. Nothing is charged upfront, and the $200 sits in the account as credit you burn through first. It expires after 60 days, so it pays to start the clock on a weekend when you actually have time to play.
-
-That link is a referral link. If you use it, I get credit too. That's the only string attached, and the rest of this guide works the same without it.
+You verify your email and add a payment method before you can create a server. In December 2026, [DigitalOcean's documentation](https://docs.digitalocean.com/platform/billing/signup-credit/) lists a $5 credit for new accounts, valid for 90 days. An earlier version of this post promised $200 for 60 days. You'll still see that number around, so check what your account shows before you count on it.
 
 ## Create your first droplet
 
@@ -214,16 +213,13 @@ Everything in that guide works exactly the same on this droplet as it does on ha
 
 A single small droplet comfortably handles a static site or blog, a personal VPN or WireGuard endpoint, a Git server, an uptime monitor, a small API, or a handful of self-hosted web apps behind one reverse proxy. Where it starts to hurt is anything memory-hungry: databases under real load, media transcoding, or a dozen containers that each want half a gig of RAM.
 
-> Want the hardening and the Docker setup done for you rather than done by you? I take on this kind of work directly.
-{: .prompt-info }
-
 ## FAQ
 
-**Do I need a credit card to get the $200 credit?**
-Yes, a card or PayPal, purely as an anti-abuse check. You aren't charged while credit remains, but do set a billing alert so the transition from free to paid isn't a surprise.
+**Do I need a credit card to sign up for DigitalOcean?**
+You need a valid payment method, such as a card or PayPal, before you can create a droplet. Set a billing alert too, so the switch from credit to paid isn't a surprise.
 
-**What happens when the 60 days or the $200 runs out?**
-Whichever comes first ends the free ride, and billing switches to your payment method at normal rates. Destroy any droplets you were only using to experiment; a powered-off droplet still bills you, because the disk is still reserved. Destroying it is the only thing that stops the meter.
+**What happens when the sign-up credit runs out or expires?**
+Billing switches to your payment method at normal rates. Destroy any droplets you were only using to experiment; a powered-off droplet still bills you, because the disk is still reserved. Destroying it is the only thing that stops the meter.
 
 **How big a droplet do I need for Docker?**
 The smallest shared-CPU plan runs a few light containers fine. Add RAM before CPU, since memory is what you run out of first with containers. Resizing RAM and CPU is reversible; resizing the disk is not, so grow that one carefully.
