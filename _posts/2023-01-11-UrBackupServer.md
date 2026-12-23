@@ -24,10 +24,16 @@ The videos are from 2023. I checked the steps against the [UrBackup manual](http
 2. Open the web interface on the server: `http://localhost:55414`.
 3. In the settings, go to the users and add an admin account.
 4. In the general server settings, set the backup storage path. Use a separate volume, formatted as NTFS. ReFS and FAT aren't supported.
-5. Fill in the mail settings if you want reports, then send a test mail.
+5. Still in the general settings, fill in the server URL with the server's own address, such as `http://192.0.2.10:55414`. Without it, users can't open their backups from the client.
+6. Exclude the `urbackup_tmp_files` folder inside your backup path from your virus scanner. In Windows Security that's under **Virus & threat protection > Manage settings > Exclusions**.
+7. Fill in the mail settings if you want reports, then send a test mail.
+
+Step 6 looks optional, but the status page shows a red warning until you do it. UrBackup writes a harmless test file to that folder to see if a scanner steps in, so Defender may report a virus there.
 
 > **There is no password after the install.** Anyone who can open port 55414 sees every backup until you add an admin account. Do that before you add clients.
 {: .prompt-warning }
+
+At the end of the video I also turn on Data Deduplication for the data volume, with the temporary folder excluded. That's optional.
 
 Think about the storage path before the first backup runs. UrBackup uses one storage location. The manual calls moving it later lengthy and difficult.
 
@@ -37,12 +43,12 @@ Think about the storage path before the first backup runs. UrBackup uses one sto
 
 You could walk past every machine with the installer, but in a domain Group Policy does it for you. You need the client as an MSI, not the EXE. The download page has two: one with a tray icon and one without.
 
-1. Put the MSI in a shared folder that your computers can read. Group Policy installs it as the computer, not as the user, so give **Domain Computers** read access.
+1. Put the MSI in a shared folder that your computers can read. Group Policy installs it as the computer, not as the user, so give **Domain Computers** read access. In the video I use a folder in `NETLOGON`, because every domain computer can already read that.
 2. In Group Policy Management, create a new GPO and link it to the OU with your servers or workstations.
 3. Edit it and go to **Computer Configuration > Policies > Software Settings > Software installation**.
 4. Right-click, choose **New > Package** and type the full network path to the MSI, such as `\\server\share\UrBackup.msi`. Don't browse to a local drive, because the clients can't reach that path.
 5. Choose **Assigned**.
-6. Restart a test machine. The client installs while Windows starts.
+6. Restart a test machine. The client installs while Windows starts. Check **Installed apps** on the machine, then the status page on the server.
 
 If the package doesn't show up, `gpresult /r /scope computer` tells you whether the machine received the GPO at all.
 
@@ -67,9 +73,13 @@ Image backups only cover the C: volume until you change **Volumes to backup**. I
 
 1. Download the restore ISO from the same download page and write it to a USB stick. For a VM you can mount the ISO directly.
 2. Boot the machine you want to restore from it, preferably on a wired connection.
-3. It searches for the backup server. If it doesn't find yours, type the IP address or hostname.
-4. Log in with an account from the UrBackup server.
-5. Pick the image and the disk to restore to, then start the restore.
+3. Choose the graphical interface and set your keyboard layout. Do that before you type a password, because the default is US.
+4. It searches for the backup server. If it doesn't find yours, type the IP address or hostname.
+5. Log in with an account from the UrBackup server.
+6. Pick the client, the image and the disk to restore to. Read the review screen, then start the restore.
+7. When it's done, take out the USB stick or eject the ISO and restart.
+
+In the video I do this on a Generation 2 VM in Hyper-V, with Secure Boot left on.
 
 > **The restore overwrites the disk you pick.** Check it twice. It also has to be at least as large as the original disk, even if most of that one was empty.
 {: .prompt-warning }
