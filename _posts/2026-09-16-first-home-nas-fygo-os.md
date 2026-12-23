@@ -14,7 +14,7 @@ If your media library and your family's photo backups live on the same box you b
 > **The short version:** test the NAS OS in a VM with a few virtual disks first, then put it on dedicated hardware. A low-power board with an Intel iGPU, 16 GB of RAM, four drives in RAID-Z1 and a small separate OS SSD covers media streaming, photo backup, file shares and household backups. With Fygo OS the free tier handles up to four drives. If your media app shows an empty library, give the app's own service account read access to the media folder.
 {: .prompt-tip }
 
-> **Disclosure:** Fygo gave me a licence and five one-year keys for a giveaway, and they are tagged as a brand partner on the video. All the hardware in this build is my own. They didn't review this post or the video before release.
+> **Disclosure:** Fygo gave me a licence and five one-year keys for a giveaway (closed on 25 September 2026), and they are tagged as a brand partner on the video. All the hardware in this build is my own. They didn't review this post or the video before release.
 {: .prompt-warning }
 
 {% youtube "https://youtu.be/NsZ3zYUDY9Y" %}
@@ -137,7 +137,7 @@ Pricing and the full feature list are on [fygonas.com](https://fygonas.com/).
 
 ## What's next for this build
 
-Right now the board sits in an open test setup. The case is up to you: I'm running a poll on the YouTube community tab, and I'll build it into the winning case on a live stream.
+Right now the board sits in an open test setup. I put the case to a vote on the YouTube community tab. That poll closed on 25 September 2026.
 
 If you want to understand storage and backups properly rather than just trusting a dashboard, [Mylemans Labs](https://labs.mylemans.online) walks through it in order.
 
@@ -162,11 +162,6 @@ Fygo OS has a free tier that supports up to four drives. For more drives there's
 ### Why does my NAS media library show no files?
 
 Most often the media app's service account has no permission on the folder. Give that account read access to the media share and rescan the library.
-
-## Win a Fygo OS licence
-
-> Fygo gave me five one-year Fygo OS keys for you. Two go to the best homelab showcases (post yours on the [YouTube community tab](https://www.youtube.com/@mylemansonline/community) or on [r/mylemansonline](https://www.reddit.com/r/mylemansonline/)), and Fygo picks one more winner from those entries. Two go to the best answers to the question I open the video with. Entries and the case poll close on **Friday 25 September 2026**.
-{: .prompt-info }
 
 Prefer to watch? The full build is in [the video](https://youtu.be/NsZ3zYUDY9Y), and there's more homelab and IT content over on Mylemans Online on YouTube.
 

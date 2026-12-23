@@ -1,6 +1,6 @@
 ---
-title: 'Beelink ME Pro Review: Back the Kickstarter or Buy?'
-description: 'The Beelink ME Pro 2-bay NAS before its Kickstarter: N95 specs, a mirror pool in under 30 minutes, 20 W idle at the wall, and whether to back it or buy it.'
+title: 'Beelink ME Pro Review: A 2-Bay NAS at 20 W Idle'
+description: 'I tested the Beelink ME Pro 2-bay NAS: N95 specs, a mirror pool in under 30 minutes, 20 W idle at the wall and what the Fygo OS licence adds to the price.'
 date: '2026-11-03 13:00:00 +0100'
 categories: [Reviews, Hardware]
 tags: [beelink, me pro, nas, fygo os, kickstarter, homelab, review, youtube]
@@ -9,9 +9,9 @@ series: Home server from scratch
 series_order: 5
 ---
 
-The Beelink ME Pro is a small two-bay NAS that's about to launch on Kickstarter, and it's already for sale in Beelink's own store. Beelink sent me one early, so I've run it for a couple of weeks with two drives from my lab, measured it at the wall and used it for a job I actually have: sending raw 4K footage to my video editor. By the end of this post you'll know what's inside, what it costs to run and whether to back it or just buy it.
+The Beelink ME Pro is a small two-bay NAS that ran on Kickstarter until 5 December 2026. Beelink also sold it in its own store. They sent me one before the launch, so I've run it for a couple of weeks with two drives from my lab, measured it at the wall and used it for a job I actually have: sending raw 4K footage to my video editor. By the end of this post you'll know what's inside, what it costs to run and what to check before you buy one.
 
-> **The short version:** the ME Pro (Intel N95, 12 GB soldered RAM, 2.5 GbE plus 5 GbE) took me under 30 minutes from box to first files, draws about 20 W at idle with two hard drives spinning and only 30 W at its worst. For the N95 2-bay, the Kickstarter is the better deal on paper, mostly because of the bundled lifetime Fygo OS licence, as long as you're fine waiting for delivery. The one thing that can't wait: the $10 deposit that turns it into a 4-bay at the 2-bay price has to be in before launch. Want it next week? Buy it from the store.
+> **The short version:** the ME Pro (Intel N95, 12 GB soldered RAM, 2.5 GbE plus 5 GbE) took me under 30 minutes from box to first files, draws about 20 W at idle with two hard drives spinning and only 30 W at its worst. The Kickstarter is over. When I compared on 3 November 2026, the store unit was $379 without a Fygo OS licence. The lifetime licence cost $199 on top, so check whether it's included before you compare prices.
 {: .prompt-tip }
 
 > **Disclosure:** Beelink sent me this unit for free, with no strings attached. I wasn't paid for the video or this post, and nobody from Beelink or Fygo saw either before they went live. The Fygo OS link further down is an affiliate link, so I may earn a commission if you buy through it.
@@ -19,7 +19,7 @@ The Beelink ME Pro is a small two-bay NAS that's about to launch on Kickstarter,
 
 {% youtube "https://youtu.be/NbOiIqiajv8" %}
 
-This is a first honest look after a couple of weeks, not a long-term test.
+This is a first honest look after a couple of weeks, not a long-term test. I updated the buying advice in December 2026, after the campaign closed.
 
 ## What's inside the ME Pro
 
@@ -103,44 +103,39 @@ The real limit was my own upload speed at home, not the box.
 
 <!-- SCREENSHOT: share-link dialog with password and expiry set -->
 
-## Kickstarter or Beelink store: the numbers
+## What it cost in November 2026
 
-| | Kickstarter | Beelink store |
+These are the prices from 3 November 2026, just before the campaign opened. Check the current ones before you decide.
+
+| | Kickstarter (closed 5 December 2026) | Beelink store |
 |---|---|---|
 | N95 2-bay | $419 (Super Early Bird) | $379 |
 | Lifetime Fygo OS licence (sold separately for $199) | Included | Not included |
-| 4-bay for the 2-bay price | With a $10 deposit before launch | No |
-| Core i5 and Ryzen boards | Campaign only | No |
-| Delivery | When the campaign ships | Now |
 
-Ignore the "from $299" headline on the campaign page: that's the model with the J5005, a chip from 2017, not the N95 I tested.
+The licence is what makes the difference. Without one you're on the free tier, which works but caps you at three users and four drives and leaves out some of the apps. So a store unit plus the licence came to $578, against $419 in the campaign.
 
-The licence is what tips it. Without one you're on the free tier, which works but caps you at three users and four drives and leaves out some of the apps. The Kickstarter units include the lifetime licence, so part of that $419 is software you'd otherwise pay $199 for. On price alone, backing wins.
+Two things to look at on any ME Pro listing:
 
-The 4-bay deposit is the other reason. With two bays mirrored you only ever get the space of one drive, so two extra bays are worth more than any discount.
-
-Two things to know before you back it:
-
-- **Backing is paying for something that isn't in a shop yet.** Delivery dates on crowdfunded hardware slip more often than they don't. Beelink is an established brand with products already on shelves, which helps a lot, but only back it with money you're fine waiting on.
+- **Which board is in it.** The cheapest version uses the J5005, a chip from 2017, not the N95 I tested.
 - **"AI NAS" depends on the board.** Local AI models only run on the Ryzen board. On the N95, AI means photo search, and that works fine.
 
 ## Verdict
 
-In a couple of weeks I put two drives in it, built a mirror from a browser, measured 20 W idle and 30 W peak with transcoding costing almost nothing on top, and sent my editor a video's worth of footage over Fygo Connect. For this two-bay, the campaign is the better deal on paper as long as you're happy to wait. If you'd rather have it next week, the store is there. And if you want the 4-bay upgrade, get the $10 deposit in before launch, because that part can't wait.
+In a couple of weeks I put two drives in it, built a mirror from a browser, measured 20 W idle and 30 W peak with transcoding costing almost nothing on top, and sent my editor a video's worth of footage over Fygo Connect. The hardware did everything I asked of it. With the campaign closed, the price is what I'd look at twice: add the Fygo OS licence if you need more than the free tier, then compare that total with other two-bay boxes.
 
 Already have hardware you'd rather reuse? That's exactly what I did in my [Fygo OS NAS build](/posts/first-home-nas-fygo-os/).
 
 Links from the video:
 
-- [Beelink ME Pro on Kickstarter](https://www.bee-link.com/pages/me-pro-nas)
+- [Beelink ME Pro on Kickstarter](https://www.kickstarter.com/projects/1086667996/beelink-me-pro-nas) (closed)
 - [Beelink official store](https://www.bee-link.com/)
 - [Fygo OS pricing](https://fygonas.com/pricing?ref=MYLEMANSONLINE){:rel="sponsored noopener" target="_blank"} (affiliate link), discount code **571U6M** for an extra 10% off
 
 ## FAQ
 
-### Should I back the Beelink ME Pro on Kickstarter or buy it?
+### Can I still back the Beelink ME Pro on Kickstarter?
 
-Back it if you want the bundled lifetime Fygo OS licence, the 4-bay chassis for the 2-bay price (with a $10 deposit before launch) or the Core i5 and Ryzen boards, and you're fine waiting. Buy it from the store if you want it now and the free tier is enough.
+No. The campaign closed on 5 December 2026. If you buy one elsewhere, check which processor board it has and whether the lifetime Fygo OS licence is included.
 
 ### How much power does the Beelink ME Pro use?
 
@@ -152,7 +147,7 @@ No. The 12 GB of LPDDR5 is soldered to the board. That's fine for a file server,
 
 ### Does the Beelink ME Pro come with a Fygo OS licence?
 
-My review unit came with a lifetime licence, and the Kickstarter units include one. The unit in Beelink's store doesn't, so you start on the free tier (three users, four drives, fewer apps) and can buy a licence separately.
+My review unit came with a lifetime licence, and the Kickstarter units included one. When I checked on 3 November 2026, the unit in Beelink's store didn't, so you start on the free tier (three users, four drives, fewer apps) and can buy a licence separately.
 
 ### Can the Beelink ME Pro run local AI models?
 

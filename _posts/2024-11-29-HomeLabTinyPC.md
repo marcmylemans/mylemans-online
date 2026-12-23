@@ -90,7 +90,7 @@ With the upgrades in this guide, your tiny PC becomes a powerful and quiet solut
 
 ## Watch the Full Tutorial  
 
-Want to see the build in action? Watch the full step-by-step video [here](#).  
+Want to see the build in action? The full step-by-step video is at the top of this post.  
 
 If you found this guide helpful, consider sharing it with your fellow tech enthusiasts. Have questions or suggestions? Drop them in the comments below—I’d love to hear your thoughts!  
 

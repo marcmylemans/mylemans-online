@@ -45,7 +45,7 @@ WORDS = r"VERIFY|CONFIRM|SCREENSHOT|ADD|TODO|FIXME|TBD|PLACEHOLDER|IMAGE|LINK"
 PATTERNS = [
     re.compile(rf"<!--\s*(?:{WORDS})\b"),               # <!-- VERIFY: ... -->
     re.compile(rf"\[(?:{WORDS})\b[^\]]*\]"),            # [VERIFY ...], ![SCREENSHOT: ...](...)
-    re.compile(r"\[(?:SERP title|Meta description|Hook line|Promise:|Preview:|The CTA)"),  # template leftovers
+    re.compile(r"\[(?:SERP title|Meta description|Hook line|Promise:|Preview:|The CTA|link:)"),  # template leftovers
     re.compile(r"\b(?:TODO|FIXME|TBD|XXX)\b"),
 ]
 
