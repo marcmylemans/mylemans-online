@@ -69,9 +69,9 @@ reads the repo: nothing is deployed, no issues are opened and no mail is sent.
 
 | Check | What it does | Blocks |
 | --- | --- | --- |
-| Code tests | `npm test` and the cluster planner rule cases | yes |
+| Code tests | `npm test` (server, newsletter, blog search) and the cluster planner rule cases | yes |
 | Site build and links | Builds the site, then checks every internal link, image and #anchor | yes |
-| Page layout | Opens the key pages and the newest post in Chromium, phone and desktop, light and dark: cookie banner, sideways scrolling, header, anchor jumps, button size, page numbers, post column, newsletter form (fake answer, nothing is sent), script errors, serious accessibility problems | yes |
+| Page layout | Opens the key pages and the newest post in Chromium, phone and desktop, light and dark: cookie banner, sideways scrolling, header, anchor jumps, button size, page numbers, post column, blog search, newsletter form (fake answer, nothing is sent), script errors, serious accessibility problems | yes |
 | Post placeholders | Lists `VERIFY`, `SCREENSHOT`, `CONFIRM` and `TODO` leftovers | no, warning only |
 
 The site checks live in `tools/site-checks/` with their own `package.json`, so they never end up in the

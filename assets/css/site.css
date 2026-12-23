@@ -698,6 +698,12 @@ html[data-theme="dark"] .newsletter-error { color: #fca5a5; }
 .sidebar-card-dark .newsletter-success { color: #f1f5f9; padding: 0.8rem 1rem; }
 .sidebar-card .sidebar-note { font-size: 0.8rem; color: #94a3b8; }
 
+/* Search results. */
+.post-row mark { background: var(--color-accent-soft); color: inherit; border-radius: 3px; padding: 0 0.1em; }
+.search-suggest { padding: 0.25rem 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--color-accent); text-decoration: underline; cursor: pointer; }
+.search-note { margin: 0; font-size: 0.95rem; color: var(--color-text-muted); }
+.search-note a { color: var(--color-accent); text-decoration: underline; }
+
 /* Homepage video: title under the player, not over the thumbnail. */
 .yt-video-title { margin: 0.9rem 0 0; font-weight: 600; }
 

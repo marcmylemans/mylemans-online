@@ -128,6 +128,28 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
     await page.waitForTimeout(400);
     if (!(await page.locator('.pagination').isVisible())) fail('/blog/', 'page numbers do not come back after a search');
 
+    // Words inside posts, a typo, no result, and the search still there after the back button.
+    const status = () => page.locator('#search-status').innerText();
+    await page.fill('#q', 'port 1221');
+    await page.waitForSelector('#search-results a[href*="papra-proxmox"]', { timeout: 5000 }).catch(() => fail('/blog/', 'search does not find words inside a post'));
+    await page.fill('#q', 'conditional acess');
+    await page.waitForSelector('.search-suggest', { timeout: 5000 }).catch(() => fail('/blog/', 'search suggests nothing for a typo'));
+    await page.evaluate(axe);
+    for (const v of await serious(page, 'main')) fail('/blog/ (search suggestion)', v);
+    await page.click('.search-suggest');
+    await page.waitForFunction(() => /for “conditional access”/.test(document.querySelector('#search-status').textContent), null, { timeout: 5000 })
+      .catch(() => fail('/blog/', 'clicking the suggestion does not search for it'));
+    const before = await status();
+    await page.evaluate(axe);
+    for (const v of await serious(page, 'main')) fail('/blog/ (search results)', v);
+    await page.click('#search-results a.post-row');
+    await page.waitForURL('**/posts/**');
+    await page.goBack();
+    await page.waitForFunction((t) => document.querySelector('#search-status').innerText === t, before, { timeout: 5000 })
+      .catch(() => fail('/blog/', 'the search is gone after the back button'));
+    await page.fill('#q', 'zzqxv');
+    await page.waitForSelector('.search-note', { timeout: 5000 }).catch(() => fail('/blog/', 'no help when a search finds nothing'));
+
     // Newsletter form, with a fake answer so nothing is sent.
     for (const p of ['/', '/blog/', newest]) {
       let sent = 0;

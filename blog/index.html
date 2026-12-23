@@ -10,9 +10,9 @@ description: Tutorials and war stories on homelabs, Proxmox, Hyper-V, Windows Se
     <h1 class="blog-index-title">The blog</h1>
     <p class="blog-index-lede">{{ total | default: 125 }}{% if total == 0 %}+{% endif %} tutorials and war stories on homelabs, Windows Server, Microsoft 365, networking and security. Search them all, or pick a category or tag.</p>
 
-    <form class="blog-search" id="search" role="search" data-search-index="{{ '/blog/search.json' | relative_url }}">
+    <form class="blog-search" id="search" role="search" data-search-index="{{ '/blog/search.json' | relative_url }}" data-search-text="{{ '/blog/search-text.json' | relative_url }}">
       <label for="q" class="sr-only">Search posts</label>
-      <input id="q" type="search" name="q" placeholder="Search posts, e.g. Sophos SSL VPN" autocomplete="off" />
+      <input id="q" type="search" name="q" placeholder="Search posts, e.g. Proxmox backup" autocomplete="off" />
       <button type="submit" class="btn btn-primary">Search</button>
     </form>
     <p class="blog-search-status" id="search-status" aria-live="polite"></p>
