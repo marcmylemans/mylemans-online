@@ -52,6 +52,8 @@ Convert-WindowsImage -SourcePath $isoPath `
     -Feature "NetFx3"
 ```
 
+Set `$isoPath`, `$vhdPath` and `$unattendPath` in the script to your own paths first. If you leave out the edition and the ISO holds more than one, the script lists them all.
+
 Once this runs, you’ve got a pre-configured VHDX ready to be cloned into multiple VMs.
 
 ---

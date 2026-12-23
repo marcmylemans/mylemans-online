@@ -80,6 +80,12 @@ const LEGACY_PATHS = [
   [/^\/posts\/YoutubeMembers\/?$/i, '/youtube.html'],
   [/^\/posts\/DiscordServer\/?$/i, '/#community'],
   [/^\/posts\/T\-Shirt\-Collection\/?$/i, 'https://shop.mylemans.online/'],
+  // Short tool posts merged into one page each (Dec 2026).
+  [/^\/posts\/UrBackupClient\/?$/i, '/posts/UrBackupServer/'],
+  [/^\/posts\/Server_2022__UrBackup__Backup_Image_Restore\/?$/i, '/posts/UrBackupServer/'],
+  [/^\/posts\/RemoteDesktopVirtualDrive\/?$/i, '/posts/RemoteDesktopPart5/'],
+  [/^\/posts\/Python_WifiQRCodeGenerator\/?$/i, '/posts/Python_URLQRCodeGenerator/'],
+  [/^\/posts\/CreateVHDFromISO\/?$/i, '/posts/HomeLabAutomation/'],
   [/^\/posts\/HyperVGuide\/?$/i, '/posts/Hyper-V-Chapter1/'],
   [/^\/posts\/InstallingAD\/?$/i, '/posts/SettingUpActiveDirectoryServer2022/'],
   [/^\/posts\/RemoteDesktopPart1\/?$/i, '/posts/Remote-Desktop-Services-Part1/'],

@@ -1,4 +1,5 @@
 ---
+published: false
 title: Wi-Fi QR Code Generator
 description: Python script that turns a Wi-Fi SSID and password into a scannable QR code PNG with the qrcode library. Source and a compiled executable are on GitHub.
 date: '2023-12-04 08:00:00'

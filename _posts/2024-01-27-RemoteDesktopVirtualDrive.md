@@ -1,4 +1,5 @@
 ---
+published: false
 title: Effortless File Management with Remote Desktop Virtual Drive
 description: 'Transfer files through the Remote Desktop Web Client''s virtual drive: enable File Transfer on connect, upload in one click, use Copy not Move to download.'
 date: '2024-01-27'
