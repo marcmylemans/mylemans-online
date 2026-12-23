@@ -1,0 +1,88 @@
+name: Pull request checks
+
+# Merging to main deploys the site, so this is the last stop before that.
+# Read-only: builds and tests, never publishes. See "Pull request checks" in README.md.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    name: Code tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20          # same as the dockerfile
+          cache: npm
+
+      - run: npm ci --no-fund --no-audit
+
+      - name: Server and newsletter tests
+        run: npm test
+
+      - name: Cluster planner rules
+        env:
+          JSZIP_PATH: ${{ github.workspace }}/assets/js/lib/jszip-3.10.1.min.js
+        run: node tools/cluster-planner/test.js "$RUNNER_TEMP/cluster-planner"
+
+      # Report only. The deploy workflow holds back unfinished posts by itself.
+      - name: Post placeholders (warning only)
+        env:
+          DRY_RUN: "1"
+        run: python3 tools/post-lint/check_placeholders.py
+
+  site:
+    name: Site build, links and layout
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0            # posts-lastmod-hook.rb reads per-file git dates
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/site-checks/package-lock.json
+
+      - name: Build the site
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build --destination public
+
+      - name: Install the checks
+        run: |
+          npm ci --no-fund --no-audit
+          npm ci --no-fund --no-audit --prefix tools/site-checks
+
+      - name: Internal links
+        run: npm run links --prefix tools/site-checks
+
+      - name: Install Chromium
+        if: ${{ !cancelled() }}
+        working-directory: tools/site-checks
+        run: npx playwright install --with-deps chromium
+
+      - name: Page layout and accessibility
+        if: ${{ !cancelled() }}
+        run: npm run ui --prefix tools/site-checks
