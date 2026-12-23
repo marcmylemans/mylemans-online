@@ -683,6 +683,9 @@ a { color: var(--color-accent); }
 html[data-theme="dark"] .newsletter-error { color: #fca5a5; }
 .newsletter-success svg, .safetunnel-success svg { flex: none; }
 
+/* Lists of links: enough height to tap each one. */
+.link-list li { padding: 0.25rem 0; }
+
 /* Theme toggle icons (inline SVG instead of emoji). */
 .theme-toggle svg { width: 18px; height: 18px; }
 

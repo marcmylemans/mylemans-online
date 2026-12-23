@@ -8,3 +8,5 @@ vendor
 .github
 README.md
 deploy
+public
+**/node_modules
