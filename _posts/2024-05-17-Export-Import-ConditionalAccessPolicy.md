@@ -9,6 +9,9 @@ image: {path: /assets/img/posts/covers/export-import-conditionalaccesspolicy.jpg
 
 # Export and Import Azure Conditional Access Policies
 
+> The two scripts in this post were written by [Ali Tajran](https://www.alitajran.com/). I changed one line in the import script, so policies come back switched off.
+{: .prompt-info }
+
 This guide provides PowerShell scripts to export and import Azure conditional access policies using Microsoft Graph. The scripts require the `Microsoft.Graph` and `Microsoft.Graph.Beta` modules.
 
 ## Explanation
@@ -108,6 +111,11 @@ catch {
   
 ## Import Conditional Access Policies
 
+> **Import policies switched off.** The original script keeps the state from the export, so a policy that was on goes live the second it's created. A block or MFA rule for all users can lock out everyone, admins included. This version creates every policy as `disabled`. Check your emergency access account is excluded, switch the policy to report-only, look at the sign-in logs and only then turn it on.
+{: .prompt-warning }
+
+The files hold the IDs of users, groups, apps and named locations. Those only exist in the tenant they came from, so use this to restore into the same tenant. For another tenant you have to replace the IDs first.
+
 Use the following script to import conditional access policies from a JSON file:
 
 > The script reads the JSON files from `C:\temp\` (the `$jsonFilesDirectory` variable). Put your exported files there, or change `$jsonFilesDirectory` to the folder you used.
@@ -159,7 +167,7 @@ else {
                 conditions      = $policyJson.conditions
                 grantControls   = $policyJson.grantControls
                 sessionControls = $policyJson.sessionControls
-                state           = $policyJson.state
+                state           = 'disabled'   # changed: the original uses $policyJson.state
             }
 
             # Convert the custom object to JSON with a depth of 10

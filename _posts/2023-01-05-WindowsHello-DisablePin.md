@@ -1,57 +1,57 @@
 ---
-title: Windows hello - Disable PIN
-description: Disable the Windows Hello PIN requirement on Windows 10 and 11 with a PowerShell script that sets the PassportForWork key and deletes existing PIN data.
+title: 'Disable Windows Hello for Business and Remove the PIN'
+description: 'Turn off Windows Hello for Business on Windows 10 and 11 with PowerShell and remove existing PINs. This also stops face and fingerprint sign-in.'
 date: '2023-01-05 08:00:00'
 categories: [Windows 11]
 tags: [windows 10, windows 11, powershell, windows hello, windows hello for business, disable pin]
 image: {path: /assets/img/posts/covers/windowshello-disablepin.jpg, alt: Windows hello - Disable PIN}
 ---
 
-### Introduction:
+Windows keeps asking users to set up a PIN when Windows Hello for Business is on. This script turns that off and removes the PINs that are already there.
 
-Windows Hello enhances security by using biometric data or a PIN to access Windows 10 and Windows 11 devices. However, there might be scenarios where you need to disable the PIN requirement after it's been set up. This can be especially useful in environments where simpler or traditional login methods are preferred.
+> **This turns off all of Windows Hello for Business, not only the PIN.** Face and fingerprint sign-in depend on the same setup and stop working too. An earlier version of this post said they'd keep working. That was wrong. Users go back to their password, so make sure they know it and that they have another MFA method before you run this.
+{: .prompt-warning }
 
-### Disabling the PIN Requirement:
+## Stop the PIN prompt
 
-To disable the Windows Hello PIN requirement, you need to edit specific registry settings and remove existing PIN configuration files. This operation requires administrative rights.
-
-### Detailed Steps and Script Explanation:
-
-1) **Open PowerShell as an Administrator:** To do this, type "PowerShell" in the Windows search bar, right-click on the PowerShell app, and select "Run as administrator."
-
-2) **Run the PowerShell Commands:** Copy and paste the following script into the PowerShell window and press Enter.
+If you only want new users to stop getting the prompt, this is enough. Run it in PowerShell as an administrator:
 
 ```powershell
-#Disable pin requirement
-$path = "HKLM:\SOFTWARE\Policies\Microsoft"
-$key = "PassportForWork"
-$name = "Enabled"
-$value = "0"
- 
-New-Item -Path $path -Name $key –Force
- 
-New-ItemProperty -Path $path\$key -Name $name -Value $value -PropertyType DWORD -Force
- 
-#Delete existing pins
+$path = "HKLM:\SOFTWARE\Policies\Microsoft\PassportForWork"
+
+if (-not (Test-Path $path)) {
+    New-Item -Path $path | Out-Null
+}
+
+New-ItemProperty -Path $path -Name "Enabled" -Value 0 -PropertyType DWORD -Force
+```
+
+It's the same value the Group Policy **Use Windows Hello for Business** writes when you set it to disabled. On more than a few machines, use that policy or the matching one in Intune.
+
+## Remove a PIN that already exists
+
+For one user, let that user run this in a normal command prompt, then sign out:
+
+```cmd
+certutil -deletehellocontainer
+```
+
+To clear it for every user on the machine, you can delete the folder that holds the Hello data. Windows protects that folder, so the script takes ownership first. There's no undo:
+
+```powershell
 $passportFolder = "C:\Windows\ServiceProfiles\LocalService\AppData\Local\Microsoft\Ngc"
- 
-if(Test-Path -Path $passportFolder)
-{
-Takeown /f $passportFolder /r /d "Y"
-ICACLS $passportFolder /reset /T /C /L /Q
- 
-Remove-Item –path $passportFolder –recurse -force
+
+if (Test-Path -Path $passportFolder) {
+    takeown /f $passportFolder /r /d "Y"
+    icacls $passportFolder /reset /T /C /L /Q
+    Remove-Item -Path $passportFolder -Recurse -Force
 }
 ```
 
-### Explanation of the Script:
+Try it on one test machine first. On a Windows that isn't in English, `takeown` expects the local letter for yes instead of `Y`.
 
-- **Registry Edit:** The script first checks if the registry path exists and sets a DWORD value which effectively disables the PIN requirement for Windows Hello.
-- **Folder Removal:** It then checks if the folder containing the PIN data exists, takes ownership of it, resets its permissions, and finally deletes it to remove any existing PIN data.
+## Check that it worked
 
-### Conclusion:
+Restart, sign in with the password and open **Settings > Accounts > Sign-in options**. The PIN should be gone and Windows shouldn't ask for a new one. To go back, set `Enabled` to `1` or remove the value, then let users enrol again.
 
-After running this script, the PIN setup prompt should be disabled the next time you access or set up a user account on your Windows device. This action does not affect other Windows Hello authentication methods like facial recognition or fingerprint scanning, which can still be configured and used if supported by your hardware.
-
-This approach is useful for administrators managing multiple machines or users preferring not to use PIN-based authentication due to policy or personal preference.
-
+Microsoft lists the registry keys in [Configure Windows Hello for Business](https://learn.microsoft.com/windows/security/identity-protection/hello-for-business/configure).
