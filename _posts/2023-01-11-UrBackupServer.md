@@ -33,7 +33,7 @@ Step 6 looks optional, but the status page shows a red warning until you do it. 
 > **There is no password after the install.** Anyone who can open port 55414 sees every backup until you add an admin account. Do that before you add clients.
 {: .prompt-warning }
 
-At the end of the video I also turn on Data Deduplication for the data volume, with the temporary folder excluded. That's optional.
+At the end of the video I also turn on Data Deduplication in Windows Server for the data volume. I use the VDI type because image backups are VHD files. The temporary folder is excluded. That's optional.
 
 Think about the storage path before the first backup runs. UrBackup uses one storage location. The manual calls moving it later lengthy and difficult.
 
