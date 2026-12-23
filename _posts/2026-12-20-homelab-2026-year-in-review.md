@@ -38,7 +38,7 @@ The question I get most about this cluster is whether the 10 gig cards cook insi
 
 ## Best save: the controller I rebuilt from NetBox
 
-I lost my UniFi controller, the thing that manages the switches and the access point. Normally that means starting from zero. I had put every port and every VLAN into NetBox, so I [rebuilt the whole thing from there](/posts/rebuild-lost-unifi-controller-netbox/).
+I lost my UniFi controller, the thing that manages the switches and the access point. Normally that means starting from zero, but the switches and the access point still had their config. I read it out over SSH, put every port and every VLAN into NetBox and [rebuilt the new controller from there](/posts/rebuild-lost-unifi-controller-netbox/).
 
 That was the moment documentation stopped feeling like homework. It also led to [NetBox publishing my services](/posts/publish-homelab-services-from-netbox/). A full video on homelab documentation is coming next year.
 
@@ -111,7 +111,7 @@ I can't say yet. The card in my nodes doesn't expose a temperature I can read, s
 
 ### Can you rebuild a UniFi controller without a backup?
 
-Yes, if the network is documented somewhere else. I lost my controller and rebuilt it from NetBox, where every port and VLAN was already recorded. Without that it would have been a start from zero.
+Yes. The switches and the access point keep their last config, so you can read it out over SSH. I put mine in NetBox and rebuilt the new controller from there.
 
 ### What is Mylemans Online Extra?
 
