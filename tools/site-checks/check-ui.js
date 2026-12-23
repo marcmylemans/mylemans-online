@@ -7,7 +7,7 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 const { serve } = require('./serve');
 
-const PAGES = ['/', '/blog/', '/categories/proxmox/', '/projects.html', '/hardware.html', '/youtube.html',
+const PAGES = ['/', '/blog/', '/blog/page7/', '/categories/proxmox/', '/projects.html', '/hardware.html', '/youtube.html',
   '/about.html', '/services.html', '/sponsor.html', '/contact.html', '/referral-links.html', '/cluster-kit/',
   '/privacy.html', '/404.html',
   '/posts/publish-homelab-services-from-netbox/']; // long post with wide code blocks
@@ -102,6 +102,31 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
         .filter((b) => b.offsetParent && b.offsetHeight < 44).map((b) => `"${(b.innerText || b.ariaLabel || '').trim().split('\n')[0]}" ${b.offsetHeight}px`));
       if (small.length) fail(`${p} (phone)`, `buttons under 44px high: ${small.join(', ')}`);
     }
+
+    // Everything in a post stays inside the text column.
+    for (const p of ['/posts/publish-homelab-services-from-netbox/', '/posts/papra-proxmox-paperless-ngx-alternative/', newest]) {
+      for (const width of [390, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(base + p);
+        const out = await page.evaluate(() => {
+          const c = document.querySelector('.post-content').getBoundingClientRect();
+          return [...document.querySelectorAll('.post-content > *, .post-content img, .post-content .yt-facade')]
+            .filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.left < c.left - 1 || r.right > c.right + 1); })
+            .map((e) => `${e.tagName.toLowerCase()}.${e.className}`).slice(0, 3);
+        });
+        if (out.length) fail(`${p} (${width}px)`, `sticks out of the text column: ${out.join(', ')}`);
+      }
+    }
+    await page.setViewportSize(PHONE);
+
+    // Searching hides the page numbers; clearing the search brings them back.
+    await page.goto(base + '/blog/');
+    await page.fill('#q', 'proxmox');
+    await page.waitForSelector('#search-results .post-row');
+    if (await page.locator('.pagination').isVisible()) fail('/blog/', 'page numbers stay visible under search results');
+    await page.fill('#q', '');
+    await page.waitForTimeout(400);
+    if (!(await page.locator('.pagination').isVisible())) fail('/blog/', 'page numbers do not come back after a search');
 
     // Newsletter form, with a fake answer so nothing is sent.
     for (const p of ['/', '/blog/', newest]) {

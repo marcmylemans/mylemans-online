@@ -3,7 +3,23 @@
   {%- if paginator.previous_page %}
   <a class="btn btn-ghost" href="{{ paginator.previous_page_path | relative_url }}">&larr; Newer</a>
   {%- else %}<span></span>{% endif %}
-  <span class="pagination-status">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+  {%- assign last = paginator.total_pages %}
+  {%- assign prev = paginator.page | minus: 1 %}
+  {%- assign next = paginator.page | plus: 1 %}
+  {%- assign before_last = last | minus: 1 %}
+  <ol class="pagination-pages">
+    {%- for n in (1..last) %}
+    {%- if n == paginator.page %}
+    <li><span class="page-num is-current" aria-current="page"><span class="sr-only">Page </span>{{ n }}</span></li>
+    {%- elsif n == 1 or n == last or n == prev or n == next %}
+    {%- assign page_url = site.paginate_path | replace: ":num", n %}
+    {%- if n == 1 %}{% assign page_url = "/blog/" %}{% endif %}
+    <li><a class="page-num" href="{{ page_url | relative_url }}"><span class="sr-only">Page </span>{{ n }}</a></li>
+    {%- elsif n == 2 or n == before_last %}
+    <li class="page-gap" aria-hidden="true">…</li>
+    {%- endif %}
+    {%- endfor %}
+  </ol>
   {%- if paginator.next_page %}
   <a class="btn btn-ghost" href="{{ paginator.next_page_path | relative_url }}">Older &rarr;</a>
   {%- else %}<span></span>{% endif %}
