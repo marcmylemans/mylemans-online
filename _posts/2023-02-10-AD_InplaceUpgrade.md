@@ -7,9 +7,14 @@ tags: [upgrade, domain controller, ad, windows server, tutorial]
 image: {path: /assets/img/posts/covers/ad-inplaceupgrade.jpg, alt: Upgrade domain controllers to a newer version of Windows Server}
 ---
 
-For an in-place upgrade of an existing DC, you must run adprep /forestprep and adprep /domainprep manually. You need to run Adprep /forestprep only once in the forest for each newer version of Windows Server. Run Adprep /domainprep once in each domain in which you have DCs that you're upgrading for each newer version of Windows Server.
+Upgrading a domain controller in place works, but it isn't the first choice. Microsoft recommends a clean server that you promote, after which you demote the old one. I wrote that route down in [Migrating to a New Domain Controller](/posts/MigratingNewDomainController/).
 
-Adprep.exe is a command-line tool that is available on the Windows Server 2008 installation disc in the \sources\adprep folder, and it is available on the Windows Server 2008 R2, and newer, installation disk in the \support\adprep folder. You must run adprep from an elevated command prompt. To open an elevated command prompt, click Start, right-click Command Prompt, and then click Run as administrator.
+If in-place is what you have to do, you prepare Active Directory by hand with `adprep`. When you promote a new server, Windows does this for you.
+
+> **Check SYSVOL first.** If your domain still replicates SYSVOL with FRS, move it to DFSR before you upgrade to Server 2019 or later. The in-place upgrade doesn't stop you, but the move can get stuck afterwards and SYSVOL stops being shared. Microsoft describes it in [this article](https://learn.microsoft.com/troubleshoot/windows-server/networking/sysvol-dfsr-migration-fails-after-in-place-upgrade).
+{: .prompt-warning }
+
+You'll find `adprep.exe` on the Windows Server installation media, in the `support\adprep` folder. Use the one from the version you're upgrading to and run it from an elevated prompt.
 
 In this table you can see the supported upgrade paths, based on the version you're currently on.
 
@@ -21,15 +26,16 @@ Windows Server 2012 R2|-|-|-|Yes|Yes|-
 Windows Server 2016|-|-|-|-|Yes|Yes
 Windows Server 2019|-|-|-|-|-|Yes
 
-So we need to run the following command to prepare the Forest:
+Prepare the forest. You do this once for each new Windows Server version:
 
 ```powershell
 adprep /forestprep
 ```
 
-And then for each Domain controller we want to upgrade:
+Then prepare the domain. Once per domain is enough, not once per domain controller:
 
 ```powershell
 Adprep /domainprep /gpprep
 ```
 
+For the details, see [Microsoft's guide to upgrading domain controllers](https://learn.microsoft.com/windows-server/identity/ad-ds/deploy/upgrade-domain-controllers).

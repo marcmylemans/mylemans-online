@@ -38,7 +38,7 @@ To prepare the Forest, run:
 adprep /forestprep
 ```
 
-Then, for each domain controller you wish to upgrade, execute:
+Then prepare the domain. Once per domain is enough, not once per domain controller:
 
 ```powershell
 Adprep /domainprep /gpprep
