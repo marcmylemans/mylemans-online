@@ -9,3 +9,5 @@ vendor
 deploy/vps/.env
 deploy/vps/backups/
 __pycache__/
+public
+cluster-planner-test-out
