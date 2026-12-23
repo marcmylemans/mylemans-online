@@ -37,12 +37,6 @@
   repo: https://github.com/marcmylemans/HomeLab
   post: /posts/HomeLabAutomation/
 
-- title: UniFi API scripts
-  blurb: Python scripts against the UniFi controller API. Create sites, VLANs and PPSK networks without clicking through the UI.
-  url: /posts/UnifiAPI_CreatePPSK/
-  label: Read the write-up
-  tags: [Python, UniFi]
-
 - title: OpenVPN Connect via Intune
   blurb: Detection and apply scripts to push an OpenVPN (CloudConnexa) profile to managed Windows devices with Intune. From the zero-trust remote access video.
   url: /posts/cloudconnexa-intune-zero-trust-remote-access/

@@ -1,4 +1,6 @@
 ---
+# Taken offline Dec 2026: script not tested, see LEGACY_PATHS in server.js.
+published: false
 title: "Create PPSKs in Bulk with the UniFi API"
 description: Python script that bulk-creates Private Pre-Shared Keys (PPSK) on a UniFi controller through its API, generating random keys from a CSV list.
 date: '2024-02-12 08:00:00'

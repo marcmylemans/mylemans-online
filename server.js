@@ -99,11 +99,13 @@ const LEGACY_PATHS = [
   [/^\/feed\/?$/i, '/feed.xml'],
   [/^\/posts\/?$/i, '/blog/'],
   [/^\/(assets\/)?media-kit-mylemans-online\.pdf$/i, '/sponsor.html'],   // media kit withdrawn Oct 2026
+  // Offline since Dec 2026 until the scripts are tested. 302, so the URLs can come back.
+  [/^\/posts\/UnifiAPI_Create(NewSite|Vlan|PPSK)\/?$/i, '/posts/rebuild-lost-unifi-controller-netbox/', 302],
 ];
 app.use((req, res, next) => {
   const p = req.path;
-  for (const [re, target] of LEGACY_PATHS) {
-    if (re.test(p)) return res.redirect(301, p.replace(re, target));
+  for (const [re, target, status = 301] of LEGACY_PATHS) {
+    if (re.test(p)) return res.redirect(status, p.replace(re, target));
   }
   next();
 });
