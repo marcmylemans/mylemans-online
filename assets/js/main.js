@@ -782,6 +782,8 @@
   const SHOP_HOSTS = ["shop.mylemans.online", "buy.stripe.com"];
   const AFFILIATE_HOSTS = ["amazon.com", "digitalocean.com", "m.do.co", "hetzner.cloud",
     "hetzner.com", "hostinger.com", "fygonas.com", "fygo.io", "vidiq.com"];
+  // Sites Marc links to in an unpaid swap: not affiliate, still worth counting.
+  const PARTNER_HOSTS = ["runahomelab.com"];
 
   function hostMatches(host, list) {
     return list.some(function (h) { return host === h || host.endsWith("." + h); });
@@ -808,6 +810,8 @@
         trackEvent("shop_click", linkParams);
       } else if (hostMatches(host, AFFILIATE_HOSTS)) {
         trackEvent("affiliate_click", linkParams);
+      } else if (hostMatches(host, PARTNER_HOSTS)) {
+        trackEvent("partner_click", linkParams);
       } else if (host === "labs.mylemans.online") {
         trackEvent("labs_click", linkParams);
       }

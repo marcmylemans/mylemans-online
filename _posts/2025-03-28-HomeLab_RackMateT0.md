@@ -98,7 +98,7 @@ You can see the whole build in the video:
 
 ### Try this layout with your own gear
 
-Sasha from RunAHomeLab turned my rack into an [editable starter build](https://runahomelab.com/rack-builder/?starter=t0-r1). You can move things around and share your own copy without changing mine. It's a planning tool, so measure your own parts before you buy or print anything. It may also show a 0.2 mm conflict on the ProDesks; mine fit fine in these printed mounts.
+Sasha from RunAHomeLab turned my rack into an [editable starter build](https://runahomelab.com/rack-builder/?starter=t0-r1&utm_source=mylemans.online&utm_medium=referral&utm_campaign=rackmate-t0). You can move things around and share your own copy without changing mine. It's a planning tool, so measure your own parts before you buy or print anything. It may also show a 0.2 mm conflict on the ProDesks; mine fit fine in these printed mounts.
 
 *Sasha and I tried each other's tools, and he links to my app PrivateGlue on his site. Nobody paid for this mention. His site has affiliate links; the link above isn't one.*
 
