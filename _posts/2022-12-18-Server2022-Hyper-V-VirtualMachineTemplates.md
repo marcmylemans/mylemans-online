@@ -21,6 +21,8 @@ A virtual machine template is essentially a master copy of a virtual machine tha
 
 In the video, I will walk you through the step-by-step process of creating a VM template in Windows Server 2022's Hyper-V. We'll cover everything from selecting the right base image to configuring the VM settings for optimal use.
 
+You can also skip the manual install and [build the template straight from a Windows ISO](/posts/CreateVHDFromISO/).
+
 ### The Script for Automation
 
 To further streamline this process, I've included a PowerShell script that automates the creation and configuration of VMs from the template. This script allows for the specification of various parameters like the number of CPUs, amount of RAM, and network settings, making it highly customizable to your needs.

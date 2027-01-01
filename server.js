@@ -85,7 +85,6 @@ const LEGACY_PATHS = [
   [/^\/posts\/Server_2022__UrBackup__Backup_Image_Restore\/?$/i, '/posts/UrBackupServer/'],
   [/^\/posts\/RemoteDesktopVirtualDrive\/?$/i, '/posts/RemoteDesktopPart5/'],
   [/^\/posts\/Python_WifiQRCodeGenerator\/?$/i, '/posts/Python_URLQRCodeGenerator/'],
-  [/^\/posts\/CreateVHDFromISO\/?$/i, '/posts/HomeLabAutomation/'],
   [/^\/posts\/HyperVGuide\/?$/i, '/posts/Hyper-V-Chapter1/'],
   [/^\/posts\/InstallingAD\/?$/i, '/posts/SettingUpActiveDirectoryServer2022/'],
   [/^\/posts\/RemoteDesktopPart1\/?$/i, '/posts/Remote-Desktop-Services-Part1/'],
