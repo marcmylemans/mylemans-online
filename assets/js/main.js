@@ -602,7 +602,55 @@
       });
     }
 
+    // === Sponsor enquiry (sponsor.html, sends via Resend) ===
+    function initSponsorForm() {
+      const form = document.getElementById("sponsor-form");
+      if (!form) return;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const button = form.querySelector("button[type='submit']");
+        const originalText = button.textContent;
+        const prevErr = form.querySelector(".newsletter-error");
+        if (prevErr) prevErr.remove();
+        button.textContent = "Sending…";
+        button.disabled = true;
+
+        try {
+          const res = await fetch("/api/sponsor", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          });
+          if (!res.ok) {
+            const data = await res.json().catch(() => ({}));
+            throw new Error(data.error || "Something went wrong.");
+          }
+
+          // Key event: counted only after the mail went out.
+          trackEvent("sponsor_enquiry_submit", { page_path: location.pathname });
+
+          const done = document.createElement("div");
+          done.className = "newsletter-success";
+          done.setAttribute("role", "status");
+          done.tabIndex = -1;
+          done.textContent = "Thanks, your request is in. I'll reply by email.";
+          form.replaceWith(done);
+          done.focus();
+        } catch (err) {
+          button.textContent = originalText;
+          button.disabled = false;
+          const msg = document.createElement("p");
+          msg.className = "newsletter-error";
+          msg.setAttribute("role", "alert");
+          msg.textContent = (err.message || "Something went wrong.") + " If it keeps failing, email info@mylemans.online.";
+          button.insertAdjacentElement("afterend", msg);
+        }
+      });
+    }
+
     initNewsletter();
+    initSponsorForm();
     initSafeTunnelForm();
 
 
@@ -817,15 +865,6 @@
       }
     }, true);
 
-    // Sponsor enquiry: a plain Formspree POST that leaves the page, so the
-    // event goes out as a beacon on submit (the browser has already checked
-    // the required fields by then).
-    const sponsorForm = document.querySelector('form[action*="formspree.io"]');
-    if (sponsorForm) {
-      sponsorForm.addEventListener("submit", function () {
-        trackEvent("sponsor_enquiry_submit", { page_path: location.pathname });
-      });
-    }
   }
 
   function grantAnalytics() {

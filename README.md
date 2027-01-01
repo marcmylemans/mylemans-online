@@ -20,7 +20,7 @@ assets/css/          styles.css (site), blog.css (blog layouts), syntax.css (Rou
 assets/img/posts/    post images (empty until the migration step)
 blog/index.html      blog index at /blog/, paginated 10 per page
 *.html               the existing site pages, unchanged apart from front matter
-server.js            Express: static files, /api/subscribe, legacy host redirect
+server.js            Express: static files, /api/subscribe, /api/sponsor, legacy host redirect
 privateglue-waitlist.js  /api/privateglue/waitlist: the hosted waitlist form on
                      privateglue.app (own Resend segment, sends from mail.privateglue.app)
 tests/               node:test checks, run with `npm test`
@@ -83,9 +83,9 @@ reads the repo: nothing is deployed, no issues are opened and no mail is sent.
 
 | Check | What it does | Blocks |
 | --- | --- | --- |
-| Code tests | `npm test` (server, newsletter, blog search) and the cluster planner rule cases | yes |
+| Code tests | `npm test` (server, newsletter, sponsor form, blog search) and the cluster planner rule cases | yes |
 | Site build and links | Builds the site, then checks every internal link, image and #anchor | yes |
-| Page layout | Opens the key pages and the newest post in Chromium, phone and desktop, light and dark: cookie banner, sideways scrolling, header, anchor jumps, button size, page numbers, post column, blog search, newsletter form (fake answer, nothing is sent), script errors, serious accessibility problems | yes |
+| Page layout | Opens the key pages and the newest post in Chromium, phone and desktop, light and dark: cookie banner, sideways scrolling, header, anchor jumps, button size, page numbers, post column, blog search, newsletter and sponsor forms (fake answers, nothing is sent), script errors, serious accessibility problems | yes |
 | Post placeholders | Lists `VERIFY`, `SCREENSHOT`, `CONFIRM` and `TODO` leftovers | no, warning only |
 
 The site checks live in `tools/site-checks/` with their own `package.json`, so they never end up in the

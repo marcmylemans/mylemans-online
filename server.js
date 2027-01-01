@@ -485,6 +485,75 @@ app.post('/api/subscribe', rateLimit, async (req, res) => {
   }
 });
 
+// Sponsor enquiry form (sponsor.html). Mails the enquiry to NOTIFY_TO with the
+// sender as Reply-To; nothing is stored here. main.js posts JSON. A browser
+// without that script posts the form itself and gets a plain text answer.
+const SPONSOR_TYPES = {
+  'sponsored-mention': 'Integrated segment',
+  'product-review': 'Production + placement (dedicated video)',
+  'long-term': 'Series',
+  'other': 'Other / not sure yet',
+};
+const SPONSOR_LIMITS = { company: 200, product: 200, 'contact-name': 200, email: 254, message: 5000 };
+
+app.post('/api/sponsor', rateLimit, express.urlencoded({ extended: false }), async (req, res) => {
+  const body = req.body || {};
+  const answer = (status, error) => {
+    if (req.is('json')) return res.status(status).json(error ? { error } : { ok: true });
+    return res.status(status).type('text').send(error || "Thanks, your request is in. I'll reply by email. You can go back to the site now.");
+  };
+
+  // Honeypot, as in /api/subscribe. Not called "website": browsers autofill
+  // that, and a real enquiry would disappear.
+  if (body['contact-extra']) {
+    console.log('[sponsor] Honeypot hit, ignored');
+    return answer(200);
+  }
+
+  const f = {};
+  for (const [name, max] of Object.entries(SPONSOR_LIMITS)) {
+    f[name] = typeof body[name] === 'string' ? body[name].trim() : '';
+    if (!f[name]) return answer(400, 'Please fill in every field.');
+    if (f[name].length > max) return answer(400, `The ${name.replace('-', ' ')} field is too long (${max} characters at most).`);
+  }
+  if (!isValidEmail(f.email)) return answer(400, 'A valid email address is required.');
+  const type = Object.hasOwn(SPONSOR_TYPES, body['collab-type']) ? SPONSOR_TYPES[body['collab-type']] : '';
+  if (!type) return answer(400, 'Please choose a type of collaboration.');
+
+  if (!RESEND_API_KEY) {
+    console.error('[sponsor] RESEND_API_KEY is not set');
+    return answer(500, 'Email service is not configured.');
+  }
+
+  try {
+    // Resend reports a refused mail in `error` instead of throwing. Check it,
+    // or the visitor sees "sent" for an enquiry that never arrives.
+    const { error } = await new Resend(RESEND_API_KEY).emails.send({
+      from: NOTIFY_FROM,
+      to: NOTIFY_TO,
+      replyTo: f.email,
+      subject: `Sponsor enquiry: ${f.company}`.replace(/\s+/g, ' '),
+      text: [
+        `Company: ${f.company}`,
+        `Product / service: ${f.product}`,
+        `Contact person: ${f['contact-name']}`,
+        `Email: ${f.email}`,
+        `Type of collaboration: ${type}`,
+        '',
+        f.message,
+        '',
+        'Sent from the form on mylemans.online/sponsor.html. Reply goes to the sender.',
+      ].join('\n'),
+    });
+    if (error) throw new Error(error.message || error.name);
+    console.log('[sponsor] Enquiry sent');
+    return answer(200);
+  } catch (err) {
+    console.error('[sponsor] Resend error:', err.message || err);
+    return answer(500, 'Your request could not be sent.');
+  }
+});
+
 // Custom 404: anything that reached this point is not a file, not a
 // redirect and not an API route. Serve the Jekyll-built 404.html with a
 // real 404 status (noindex is set in the page itself). API paths get JSON.
