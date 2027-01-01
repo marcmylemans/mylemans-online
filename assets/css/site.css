@@ -681,6 +681,8 @@ a { color: var(--color-accent); }
   color: #b91c1c;
 }
 html[data-theme="dark"] .newsletter-error { color: #fca5a5; }
+#sponsor-form .newsletter-error { color: #b91c1c; text-align: left; }
+html[data-theme="dark"] #sponsor-form .newsletter-error { color: #fca5a5; }
 .newsletter-success svg, .safetunnel-success svg { flex: none; }
 
 /* Buttons are easy to hit with a thumb wherever the mobile menu is used. */
