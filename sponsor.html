@@ -578,29 +578,33 @@ layout: null
 
         <div class="grid">
           <article class="card">
-            <!-- Form powered by Formspree -->
-            <form action="https://formspree.io/f/xreokvbv" method="POST">
+            <!-- Sent by /api/sponsor in server.js; main.js shows the result here -->
+            <form id="sponsor-form" action="/api/sponsor" method="POST">
+              <div hidden>
+                <label for="contact-extra">Leave this field empty</label>
+                <input id="contact-extra" name="contact-extra" type="text" tabindex="-1" autocomplete="off" />
+              </div>
               <div class="grid">
                 <div>
                   <label for="company">Company name</label><br />
-                  <input id="company" name="company" type="text" required />
+                  <input id="company" name="company" type="text" maxlength="200" required />
                 </div>
 
                 <div>
                   <label for="product">Product / service</label><br />
-                  <input id="product" name="product" type="text" required />
+                  <input id="product" name="product" type="text" maxlength="200" required />
                 </div>
               </div>
 
               <div class="grid" style="margin-top:1rem;">
                 <div>
                   <label for="contact-name">Contact person</label><br />
-                  <input id="contact-name" name="contact-name" type="text" required />
+                  <input id="contact-name" name="contact-name" type="text" maxlength="200" required />
                 </div>
 
                 <div>
                   <label for="email">Email</label><br />
-                  <input id="email" name="email" type="email" required />
+                  <input id="email" name="email" type="email" maxlength="254" required />
                 </div>
               </div>
 
@@ -617,7 +621,7 @@ layout: null
 
               <div style="margin-top:1rem;">
                 <label for="message">Message</label><br />
-                <textarea id="message" name="message" rows="5"
+                <textarea id="message" name="message" rows="5" maxlength="5000"
                           placeholder="Tell me about your product, target audience and goals…"
                           required></textarea>
               </div>
@@ -628,6 +632,9 @@ layout: null
                 </button>
               </div>
 
+              <p style="margin-top:1rem;">
+                I only use this to reply to you. See the <a href="/privacy.html#sponsor-form">privacy policy</a>.
+              </p>
             </form>
           </article>
         </div>

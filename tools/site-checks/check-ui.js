@@ -179,6 +179,31 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
       await page.unroute('**/api/subscribe');
     }
 
+    // Sponsor form, also with a fake answer.
+    {
+      const p = '/sponsor.html';
+      let sent = 0;
+      let status = 500;
+      await page.route('**/api/sponsor', (r) => { sent++; return r.fulfill({ status, json: status === 200 ? { ok: true } : { error: 'Test error.' } }); });
+      await page.goto(base + p);
+      for (const id of ['company', 'product', 'contact-name', 'message']) await page.fill('#' + id, 'Test');
+      await page.fill('#email', 'test@example.com');
+      await page.selectOption('#collab-type', 'other');
+      await page.click('#sponsor-form button');
+      const err = await page.waitForSelector('.newsletter-error', { timeout: 3000 }).catch(() => null);
+      if (!err) fail(p, 'sponsor form shows no error when sending fails');
+      if (await page.inputValue('#message') !== 'Test') fail(p, 'sponsor form loses the message when sending fails');
+      status = 200;
+      await page.click('#sponsor-form button');
+      const ok = await page.waitForSelector('#sponsor-contact .newsletter-success', { timeout: 3000 }).catch(() => null);
+      if (!ok || sent !== 2) fail(p, 'sponsor form does not confirm the request');
+      else {
+        await page.evaluate(axe);
+        for (const v of await serious(page, '#sponsor-contact')) fail(`${p} (after sending)`, v);
+      }
+      await page.unroute('**/api/sponsor');
+    }
+
     for (const width of [360, 390, 768, 901, 930, 960, 1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(base + '/');
